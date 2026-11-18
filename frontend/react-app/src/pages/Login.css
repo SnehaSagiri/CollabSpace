@@ -1,0 +1,531 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    overflow-x: hidden;
+}
+
+.collabspace-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #000;
+    color: #fff;
+}
+
+/* =========================
+   BACKGROUND VIDEO
+========================= */
+
+.container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+}
+
+.background-clip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+}
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.main {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.5) 50%,
+        rgba(0, 0, 0, 0.5) 50%
+    );
+    background-position: center;
+    background-size: cover;
+    overflow-x: hidden;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 1200px;
+    height: 75px;
+    margin: auto;
+}
+
+.icon {
+    width: 200px;
+    float: left;
+    height: 70px;
+}
+
+.logo {
+    width: 200px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+}
+
+.logo img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-left: -100px;
+    margin-top: -45px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu {
+    width: 400px;
+    float: left;
+    height: 70px;
+}
+
+.menu ul {
+    float: left;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu ul li {
+    list-style: none;
+    margin-left: 70px;
+    margin-top: 27px;
+    font-size: 14px;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    transition: 0.4s ease-in-out;
+}
+
+.menu ul li a:hover {
+    color: #ff7200;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search {
+    width: 330px;
+    float: left;
+    margin-left: 270px;
+}
+
+.srch {
+    width: 200px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid #ff7200;
+    margin-top: 13px;
+    color: #fff;
+    border-right: none;
+    font-size: 16px;
+    float: left;
+    padding: 10px;
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+.srch::placeholder {
+    color: #fff;
+}
+
+.btn {
+    width: 100px;
+    height: 40px;
+    background: #ff7200;
+    border: 2px solid #ff7200;
+    margin-top: 13px;
+    color: #fff;
+    font-size: 15px;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    color: #000;
+}
+
+.btn:focus,
+.srch:focus {
+    outline: none;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.content {
+    width: 1200px;
+    height: auto;
+    margin-left: 48px;
+    color: #fff;
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.content h1 {
+    font-family: "Times New Roman", serif;
+    font-size: 50px;
+    padding-left: 50px;
+    margin-top: 9%;
+    letter-spacing: 2px;
+}
+
+.content h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 25px;
+    padding-left: 70px;
+    margin-top: 1%;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   GET STARTED BUTTON
+========================= */
+
+.content .cn {
+    width: 160px;
+    height: 40px;
+    background: #ff7200;
+    border: none;
+    margin-bottom: 10px;
+    margin-left: 350px;
+    margin-top: 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.content .cn:hover {
+    background-color: #fff;
+}
+
+/* =========================
+   LOGIN FORM
+========================= */
+
+.form {
+    width: 250px;
+    height: 380px;
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    top: -20px;
+    left: 1030px;
+    transform: translate(0%, -5%);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.form h2 {
+    width: 220px;
+    font-family: sans-serif;
+    text-align: center;
+    color: #ff7200;
+    font-size: 22px;
+    background-color: #fff;
+    border-radius: 10px;
+    margin: 2px;
+    padding: 8px;
+}
+
+.form input {
+    width: 240px;
+    height: 35px;
+    background: transparent;
+    border-bottom: 1px solid #ff7200;
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-top: 30px;
+    font-family: sans-serif;
+}
+
+.form input:focus {
+    outline: none;
+}
+
+.form input::placeholder {
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* LOGIN BUTTON */
+
+.btnn {
+    width: 240px;
+    height: 40px;
+    background: #ff7200;
+    border: none;
+    margin-top: 30px;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.4s ease;
+}
+
+.btnn:hover {
+    background: #fff;
+    color: #ff7200;
+}
+
+/* =========================
+   LOGIN LINKS
+========================= */
+
+.form .link {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.form .link a {
+    text-decoration: none;
+    color: #ff7200;
+}
+
+.liw {
+    padding-top: 0;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* =========================
+   SOCIAL ICONS
+========================= */
+
+.icons {
+    text-align: center;
+}
+
+.icons a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.icons ion-icon {
+    color: #fff;
+    font-size: 30px;
+    padding-left: 14px;
+    padding-top: 5px;
+    transition: 0.3s ease;
+}
+
+.icons ion-icon:hover {
+    color: #ff7200;
+}
+
+/* =========================
+   TYPING TEXT
+========================= */
+
+.typing-text {
+    display: inline-block;
+    font-size: 39px;
+    font-family: monospace;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 0.15em solid #ff7200;
+    animation:
+        typing 5s steps(18) infinite,
+        blink-caret 0.5s step-end infinite alternate;
+    margin-top: 40px;
+    margin-left: 230px;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 50%;
+    }
+}
+
+@keyframes blink-caret {
+    from,
+    to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: #ff7200;
+    }
+}
+
+.typing-text .highlighted-text {
+    color: #ff7200;
+    font-size: 45px;
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.cont {
+    margin-left: 57px;
+    font-size: 28px;
+    margin-top: 25px;
+}
+
+/* =========================
+   SECOND PAGE
+========================= */
+
+.second-page {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 20px;
+    color: #fff;
+}
+
+.sp1 h2 {
+    right: 100px;
+    color: #fff;
+    font-size: 30px;
+}
+
+.sp1 p {
+    position: absolute;
+    top: 60px;
+    left: 800px;
+    color: #fff;
+    font-size: 25px;
+}
+
+.sp2 h1 {
+    position: relative;
+    top: 320px;
+    color: #fff;
+    font-size: 30px;
+    left: -1030px;
+}
+
+.sp2 p {
+    position: absolute;
+    top: 390px;
+    left: 120px;
+    color: #fff;
+    font-size: 25px;
+}
+
+.video-container {
+    position: absolute;
+    top: 300px;
+    left: 900px;
+}
+
+.video {
+    width: 100%;
+    max-width: 485px;
+    height: auto;
+    border-radius: 40px;
+    border-style: groove;
+}
+
+.sp1 h2,
+.sp2 h1 {
+    margin-bottom: 20px;
+}
+
+.sp1 p,
+.sp2 p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* =========================
+   THIRD PAGE
+========================= */
+
+.third-page {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 20px;
+    color: #fff;
+}
+
+.tp1 h2 {
+    position: relative;
+    right: -55px;
+    color: #fff;
+    font-size: 30px;
+}
+
+.tp1 p {
+    position: absolute;
+    top: 60px;
+    left: 800px;
+    color: #fff;
+    font-size: 25px;
+}
+
+.tp2 h1 {
+    position: relative;
+    top: 320px;
+    color: #fff;
+    font-size: 30px;
+    left: -864px;
+}
+
+.tp2 p {
+    position: absolute;
+    top: 390px;
+    left: 120px;
+    color: #fff;
+    font-size: 25px;
+}
+
+.tp1 h2,
+.tp2 h1 {
+    margin-bottom: 20px;
+}
+
+.tp1 p,
+.tp2 p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}

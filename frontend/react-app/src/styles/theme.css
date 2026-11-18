@@ -1,0 +1,20 @@
+:root {
+  --bg-main: #0b0b0d;
+  --bg-sidebar: #111114;
+  --bg-card: #17171c;
+
+  --accent: #ff7a00;
+  --accent-hover: #ff8f1f;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+
+  --border-light: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}

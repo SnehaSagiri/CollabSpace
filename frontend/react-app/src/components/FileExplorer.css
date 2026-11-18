@@ -1,0 +1,270 @@
+/* =================================
+   FILE EXPLORER
+   CollabSpace Theme
+   Black + White + #ff7200
+================================= */
+
+.file-explorer {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  background: #000000;
+  color: #ffffff;
+  border-right: 1px solid #2a2a2a;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.file-explorer-header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  box-sizing: border-box;
+  background: #000000;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.file-explorer-header span {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.file-explorer-header button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.file-explorer-header button:hover {
+  background: #ff7200;
+  color: #000000;
+}
+
+/* =================================
+   NEW FILE BOX
+================================= */
+
+.new-file-box {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #080808;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.new-file-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 5px;
+  outline: none;
+  font-size: 12px;
+}
+
+.new-file-box input::placeholder {
+  color: #777777;
+}
+
+.new-file-box input:focus {
+  border-color: #ff7200;
+  box-shadow: 0 0 0 1px #ff7200;
+}
+
+.new-file-box button {
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  background: #ff7200;
+  color: #000000;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.new-file-box button:hover {
+  background: #ffffff;
+}
+
+/* =================================
+   ERROR / MESSAGES
+================================= */
+
+.file-error {
+  margin: 10px;
+  padding: 9px;
+  background: #1a0800;
+  border: 1px solid #ff7200;
+  border-radius: 5px;
+  color: #ff7200;
+  font-size: 12px;
+}
+
+.file-message {
+  padding: 40px 15px;
+  text-align: center;
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =================================
+   FILE LIST
+================================= */
+
+.file-list {
+  padding: 7px 0;
+  overflow-y: auto;
+  max-height: calc(600px - 52px);
+}
+
+/* Scrollbar */
+
+.file-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.file-list::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+.file-list::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 5px;
+}
+
+.file-list::-webkit-scrollbar-thumb:hover {
+  background: #ff7200;
+}
+
+/* =================================
+   FILE ITEM
+================================= */
+
+.file-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 2px 8px;
+  transition: 0.15s ease;
+}
+
+.file-item:hover {
+  background: #111111;
+}
+
+/* Selected file */
+
+.file-item.selected {
+  background: #1a0d05;
+  border-left: 3px solid #ff7200;
+  padding-left: 5px;
+}
+
+.file-item.selected .file-name {
+  color: #ff7200;
+}
+
+/* =================================
+   FILE NAME
+================================= */
+
+.file-name-button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 5px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file-icon {
+  width: 28px;
+  flex-shrink: 0;
+  color: #ff7200;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #dddddd;
+  font-size: 13px;
+  transition: 0.15s ease;
+}
+
+.file-name-button:hover .file-name {
+  color: #ffffff;
+}
+
+/* =================================
+   DELETE BUTTON
+================================= */
+
+.delete-file-button {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #555555;
+  border-radius: 4px;
+  font-size: 17px;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.2s ease;
+}
+
+.file-item:hover .delete-file-button {
+  opacity: 1;
+}
+
+.delete-file-button:hover {
+  background: #ff7200;
+  color: #000000;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 650px) {
+  .file-explorer {
+    min-height: 300px;
+    border-right: none;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .file-list {
+    max-height: 300px;
+  }
+}

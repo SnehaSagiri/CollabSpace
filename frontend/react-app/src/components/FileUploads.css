@@ -1,0 +1,371 @@
+/* =========================================================
+   COLLABSPACE FILE UPLOADS
+   All selectors are scoped to .collab-file-uploads
+   so they do not affect FileExplorer/sidebar styles.
+   ========================================================= */
+
+.collab-file-uploads {
+  width: 100%;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+/* ---------- HEADER ---------- */
+
+.collab-file-uploads__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.collab-file-uploads__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.collab-file-uploads__subtitle {
+  margin: 7px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ---------- UPLOAD BUTTON ---------- */
+
+.collab-file-uploads__upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.collab-file-uploads__upload-label:hover {
+  background: #292929;
+  transform: translateY(-1px);
+}
+
+/* ---------- ERROR ---------- */
+
+.collab-file-uploads__error {
+  padding: 11px 14px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: #fff1f1;
+  border: 1px solid #ffd2d2;
+  color: #b42318;
+  font-size: 14px;
+}
+
+/* ---------- SEARCH ---------- */
+
+.collab-file-uploads__search {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.collab-file-uploads__search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  box-sizing: border-box;
+
+  border: 1px solid #dedede;
+  border-radius: 8px;
+
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+
+  outline: none;
+  transition: border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.collab-file-uploads__search-input:focus {
+  border-color: #888;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.collab-file-uploads__search-input::placeholder {
+  color: #999;
+}
+
+/* ---------- FILE LIST ---------- */
+
+.collab-file-uploads__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- FILE ITEM ---------- */
+
+.collab-file-uploads__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  padding: 15px 16px;
+
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.collab-file-uploads__item:hover {
+  border-color: #d1d1d1;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- FILE MAIN ---------- */
+
+.collab-file-uploads__main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+.collab-file-uploads__icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+  background: #f5f5f5;
+
+  font-size: 21px;
+}
+
+/* ---------- FILE INFORMATION ---------- */
+
+.collab-file-uploads__info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.collab-file-uploads__name {
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collab-file-uploads__path {
+  color: #777;
+  font-size: 12px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collab-file-uploads__meta {
+  color: #999;
+  font-size: 11px;
+}
+
+/* ---------- ACTIONS ---------- */
+
+.collab-file-uploads__actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  flex-shrink: 0;
+}
+
+.collab-file-uploads__action {
+  padding: 7px 11px;
+
+  border: 1px solid #dedede;
+  border-radius: 6px;
+
+  background: #fff;
+  color: #333;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.collab-file-uploads__action:hover {
+  background: #f5f5f5;
+  border-color: #cfcfcf;
+}
+
+.collab-file-uploads__action--delete {
+  color: #c62828;
+}
+
+.collab-file-uploads__action--delete:hover {
+  background: #fff4f4;
+  border-color: #efb4b4;
+}
+
+/* ---------- EMPTY / LOADING ---------- */
+
+.collab-file-uploads__empty {
+  padding: 55px 20px;
+
+  text-align: center;
+
+  border: 1px dashed #d8d8d8;
+  border-radius: 10px;
+
+  color: #888;
+  font-size: 14px;
+}
+
+.collab-file-uploads__loading {
+  padding: 45px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+/* ---------- PREVIEW ---------- */
+
+.collab-file-uploads__overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.collab-file-uploads__modal {
+  width: min(900px, 90vw);
+  max-height: 90vh;
+
+  overflow: hidden;
+
+  background: #fff;
+  border-radius: 12px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.collab-file-uploads__preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 13px 17px;
+
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.collab-file-uploads__preview-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.collab-file-uploads__close {
+  border: none;
+  background: transparent;
+
+  color: #555;
+  font-size: 19px;
+
+  cursor: pointer;
+}
+
+.collab-file-uploads__image {
+  display: block;
+
+  max-width: 100%;
+  max-height: 80vh;
+
+  margin: auto;
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  object-fit: contain;
+}
+
+.collab-file-uploads__pdf {
+  display: block;
+
+  width: 100%;
+  height: 75vh;
+
+  border: none;
+}
+
+.collab-file-uploads__unsupported {
+  padding: 60px 30px;
+
+  text-align: center;
+
+  color: #777;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 768px) {
+  .collab-file-uploads {
+    padding: 18px;
+  }
+
+  .collab-file-uploads__header {
+    flex-direction: column;
+  }
+
+  .collab-file-uploads__item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .collab-file-uploads__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .collab-file-uploads__action {
+    flex: 1;
+  }
+}

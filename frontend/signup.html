@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up - CollabSpace</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .form {
+            width: 400px;
+            height: 380px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            background: black;
+            padding: 40px 25px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 30px;
+            border: 1px solid #e3d1d1;
+            border-radius: 4px;
+        }
+
+        .cn {
+            width: 160px;
+            height: 40px;
+            background: #ff7200;
+            border: none;
+            margin-left: 95px;
+            margin-top: 15px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .4s ease;
+        }
+
+        .cn:hover {
+            background: #ffa94d;
+        }
+
+        .image-container {
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 200px;
+            margin: 20px;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 300px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="image-container">
+        <img src="images/CollabSpace logoo.png">
+    </div>
+
+    <div class="form">
+        <h3>Just discovered CollabSpace?</h3>
+        <h2>Sign Up</h2>
+
+        <form id="signupForm">
+            <input type="text" id="name" placeholder="Enter Username" required>
+            <input type="email" id="email" placeholder="Enter Email address" required>
+            <input type="password" id="password" placeholder="Enter Password" required>
+
+            <button type="submit" class="cn">Continue</button>
+        </form>
+    </div>
+
+    <!-- LINK TO CENTRAL JS -->
+    <script src="JS User.js"></script>
+
+</body>
+</html>

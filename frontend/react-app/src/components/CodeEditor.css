@@ -1,0 +1,691 @@
+/* =========================================================
+   MAIN CODE EDITOR
+   ========================================================= */
+
+.code-editor {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* =========================================================
+   EDITOR HEADER
+   ========================================================= */
+
+.editor-header {
+  height: 55px;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #252526;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.editor-file-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #dddddd;
+  min-width: 0;
+}
+
+.editor-file-name span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #007acc;
+  color: white;
+  transition: background 0.2s ease;
+}
+
+.editor-actions button:hover:not(:disabled) {
+  background: #0098e8;
+}
+
+.editor-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   HISTORY BUTTON
+   ========================================================= */
+
+.history-button {
+  background: #f97316 !important;
+  border: 1px solid #f97316 !important;
+  color: white !important;
+  border-radius: 6px;
+  padding: 7px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.history-button:hover:not(:disabled) {
+  background: #ea580c !important;
+  border-color: #ea580c !important;
+}
+
+.history-button:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   SAVE MESSAGE
+   ========================================================= */
+
+.save-message {
+  font-size: 12px;
+  color: #8be28b;
+  margin-right: 4px;
+}
+
+/* =========================================================
+   WORKSPACE
+   ========================================================= */
+
+.editor-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* =========================================================
+   NORMAL EDITOR
+   ========================================================= */
+
+.editor-container {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.editor-container-with-history {
+  flex: 1;
+}
+
+/* =========================================================
+   HISTORY PANEL
+   ========================================================= */
+
+.history-panel {
+  width: 350px;
+  min-width: 350px;
+  height: 100%;
+  background: #252526;
+  border-left: 1px solid #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================================
+   HISTORY HEADER
+   ========================================================= */
+
+.history-header {
+  min-height: 62px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #3a3a3a;
+  background: #2d2d30;
+}
+
+.history-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.history-header span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: #999999;
+}
+
+.history-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #cccccc;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.history-close:hover {
+  background: #3f3f46;
+  color: white;
+}
+
+/* =========================================================
+   HISTORY LIST
+   ========================================================= */
+
+.history-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* =========================================================
+   HISTORY ITEM
+   ========================================================= */
+
+.history-item {
+  display: flex;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid #353535;
+  transition: background 0.15s ease;
+}
+
+.history-item:hover {
+  background: #2d2d30;
+}
+
+/* =========================================================
+   MEMBER COLOR DOT
+   ========================================================= */
+
+.history-color-dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+/* =========================================================
+   HISTORY CONTENT
+   ========================================================= */
+
+.history-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.history-time {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #999999;
+}
+
+.history-lines {
+  margin-top: 7px;
+  font-size: 12px;
+  color: #d0d0d0;
+}
+
+.history-action {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #888888;
+}
+
+/* =========================================================
+   HISTORY BUTTONS
+   ========================================================= */
+
+.history-buttons {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.history-buttons button {
+  border: 1px solid #555555;
+  border-radius: 5px;
+  padding: 5px 10px;
+  background: #333333;
+  color: #eeeeee;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.history-buttons button:hover:not(:disabled) {
+  background: #444444;
+}
+
+.history-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.history-buttons .restore-button {
+  border-color: #007acc;
+  color: #7fcfff;
+}
+
+.history-buttons .restore-button:hover:not(:disabled) {
+  background: #063b5c;
+}
+
+/* =========================================================
+   EMPTY HISTORY
+   ========================================================= */
+
+.history-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #888888;
+}
+
+.history-empty-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.history-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: #cccccc;
+}
+
+.history-empty span {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+/* =========================================================
+   VERSION PREVIEW
+   ========================================================= */
+
+.version-preview {
+  position: absolute;
+  right: 350px;
+  top: 55px;
+  bottom: 0;
+  width: min(650px, 50%);
+  background: #1e1e1e;
+  border-left: 1px solid #444444;
+  border-right: 1px solid #444444;
+  box-shadow: -8px 0 20px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =========================================================
+   VERSION PREVIEW HEADER
+   ========================================================= */
+
+.version-preview-header {
+  min-height: 60px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #252526;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.version-preview-header strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.version-preview-header span {
+  display: block;
+  margin-top: 3px;
+  color: #999999;
+  font-size: 11px;
+}
+
+.version-preview-header button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #cccccc;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.version-preview-header button:hover {
+  background: #3f3f46;
+  color: white;
+}
+
+/* =========================================================
+   VERSION INFO
+   ========================================================= */
+
+.version-preview-info {
+  min-height: 38px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #202020;
+  border-bottom: 1px solid #333333;
+  font-size: 11px;
+  color: #aaaaaa;
+}
+
+.version-member-badge {
+  font-weight: 600;
+}
+
+/* =========================================================
+   VERSION MONACO EDITOR
+   ========================================================= */
+
+.version-editor-container {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================================
+   CHANGED LINE HIGHLIGHTS
+   ========================================================= */
+
+/*
+  Purple = member 1
+*/
+
+.monaco-editor .version-line-highlight.member-purple {
+  background: rgba(168, 85, 247, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-purple {
+  border-left: 3px solid #a855f7;
+}
+
+/*
+  Blue = member 2
+*/
+
+.monaco-editor .version-line-highlight.member-blue {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-blue {
+  border-left: 3px solid #3b82f6;
+}
+
+/*
+  Green = member 3
+*/
+
+.monaco-editor .version-line-highlight.member-green {
+  background: rgba(34, 197, 94, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-green {
+  border-left: 3px solid #22c55e;
+}
+
+/*
+  Orange = member 4
+*/
+
+.monaco-editor .version-line-highlight.member-orange {
+  background: rgba(249, 115, 22, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-orange {
+  border-left: 3px solid #f97316;
+}
+
+/*
+  Red = member 5
+*/
+
+.monaco-editor .version-line-highlight.member-red {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-red {
+  border-left: 3px solid #ef4444;
+}
+
+/*
+  Pink = member 6
+*/
+
+.monaco-editor .version-line-highlight.member-pink {
+  background: rgba(236, 72, 153, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-pink {
+  border-left: 3px solid #ec4899;
+}
+
+/*
+  Cyan = member 7
+*/
+
+.monaco-editor .version-line-highlight.member-cyan {
+  background: rgba(6, 182, 212, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-cyan {
+  border-left: 3px solid #06b6d4;
+}
+
+/*
+  Yellow = member 8
+*/
+
+.monaco-editor .version-line-highlight.member-yellow {
+  background: rgba(234, 179, 8, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-yellow {
+  border-left: 3px solid #eab308;
+}
+
+/*
+  Indigo = member 9
+*/
+
+.monaco-editor .version-line-highlight.member-indigo {
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-indigo {
+  border-left: 3px solid #6366f1;
+}
+
+/*
+  Teal = member 10
+*/
+
+.monaco-editor .version-line-highlight.member-teal {
+  background: rgba(20, 184, 166, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-teal {
+  border-left: 3px solid #14b8a6;
+}
+
+/*
+  Coral = member 11
+*/
+
+.monaco-editor .version-line-highlight.member-coral {
+  background: rgba(251, 113, 133, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-coral {
+  border-left: 3px solid #fb7185;
+}
+
+/*
+  Violet = member 12
+*/
+
+.monaco-editor .version-line-highlight.member-violet {
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.monaco-editor .version-line-gutter.member-violet {
+  border-left: 3px solid #8b5cf6;
+}
+
+/* =========================================================
+   MEMBER DOT COLORS
+   ========================================================= */
+
+.history-color-dot.member-purple {
+  background: #a855f7;
+}
+
+.history-color-dot.member-blue {
+  background: #3b82f6;
+}
+
+.history-color-dot.member-green {
+  background: #22c55e;
+}
+
+.history-color-dot.member-orange {
+  background: #f97316;
+}
+
+.history-color-dot.member-red {
+  background: #ef4444;
+}
+
+.history-color-dot.member-pink {
+  background: #ec4899;
+}
+
+.history-color-dot.member-cyan {
+  background: #06b6d4;
+}
+
+.history-color-dot.member-yellow {
+  background: #eab308;
+}
+
+.history-color-dot.member-indigo {
+  background: #6366f1;
+}
+
+.history-color-dot.member-teal {
+  background: #14b8a6;
+}
+
+.history-color-dot.member-coral {
+  background: #fb7185;
+}
+
+.history-color-dot.member-violet {
+  background: #8b5cf6;
+}
+
+/* =========================================================
+   VERSION MEMBER BADGE COLORS
+   ========================================================= */
+
+.version-member-badge.member-purple {
+  color: #c084fc;
+}
+
+.version-member-badge.member-blue {
+  color: #60a5fa;
+}
+
+.version-member-badge.member-green {
+  color: #4ade80;
+}
+
+.version-member-badge.member-orange {
+  color: #fb923c;
+}
+
+.version-member-badge.member-red {
+  color: #f87171;
+}
+
+.version-member-badge.member-pink {
+  color: #f472b6;
+}
+
+.version-member-badge.member-cyan {
+  color: #22d3ee;
+}
+
+.version-member-badge.member-yellow {
+  color: #facc15;
+}
+
+.version-member-badge.member-indigo {
+  color: #818cf8;
+}
+
+.version-member-badge.member-teal {
+  color: #2dd4bf;
+}
+
+.version-member-badge.member-coral {
+  color: #fb7185;
+}
+
+.version-member-badge.member-violet {
+  color: #a78bfa;
+}
+
+/* =========================================================
+   SCROLLBARS
+   ========================================================= */
+
+.history-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: #555555;
+  border-radius: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}

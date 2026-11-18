@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CollabSpace</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <script type="module"
+        src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.esm.js">
+    </script>
+
+    <script nomodule
+        src="https://unpkg.com/ionicons@5.4.0/dist/ionicons/ionicons.js">
+    </script>
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="background-video">
+        <source src="images/video webpage2.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo-section">
+            <img src="images/CollabSpace logoo.png"
+                alt="CollabSpace Logo">
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#">Projects</a>
+            <a href="about.html">About</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="user-section">
+            <span id="username">Welcome</span>
+
+            <button class="logout-btn"
+                onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <div class="dashboard-header">
+
+            <h1>My Projects</h1>
+
+            <button class="create-btn"
+                onclick="createProject()">
+
+                <ion-icon
+                    name="add-circle-outline">
+                </ion-icon>
+
+                Create Project
+
+            </button>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h2 id="projectCount">0</h2>
+                <p>Total Projects</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="ownedProjects">0</h2>
+                <p>Projects Owned</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="joinedProjects">0</h2>
+                <p>Projects Joined</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="teamMembers">0</h2>
+                <p>Total Team Members</p>
+            </div>
+
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="projects-section">
+
+            <h2>Your Workspace</h2>
+
+            <div id="projectList"
+                class="project-grid">
+
+                <!-- Projects will be added here by project.js -->
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="Project.js"></script>
+
+</body>
+
+</html>
