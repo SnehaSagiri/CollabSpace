@@ -291,7 +291,7 @@ const ProjectDetailPage = () => {
         playsInline
       >
         <source
-          src="/images/about bg.mp4"
+          src="/images/.mp4"
           type="video/mp4"
         />
       </video>

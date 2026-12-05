@@ -61,7 +61,7 @@ function About() {
     <div className="about-page">
       <div className="about-video-container">
         <video autoPlay muted loop playsInline className="about-background-video">
-          <source src="/images/about%20bg.mp4" type="video/mp4" />
+          <source src="/images/video webpage2.mp4" type="video/mp4" />
         </video>
         <div className="about-video-overlay"></div>
       </div>
