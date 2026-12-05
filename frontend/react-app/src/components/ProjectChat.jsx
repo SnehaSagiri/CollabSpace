@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, {
   useCallback,
@@ -8,7 +9,7 @@ import React, {
 
 import "./ProjectChat.css";
 
-const API_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/projects`;
 
 const ProjectChat = ({
   projectId,

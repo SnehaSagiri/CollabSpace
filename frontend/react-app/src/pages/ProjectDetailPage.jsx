@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -28,7 +29,7 @@ import RolePermissions from "../components/RolePermissions";
 import FileExplorer from "../components/FileExplorer";
 import CodeEditor from "../components/CodeEditor";
 
-const API_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/projects`;
 
 const ProjectDetailPage = () => {
   const { id } = useParams();

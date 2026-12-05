@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -24,7 +25,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/projects`;
 
 // =================================
 // ACTIVITY ICONS

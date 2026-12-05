@@ -1,7 +1,8 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/projects`;
 
 const roleDescriptions = {
   Owner: "Full control over the project and its members.",

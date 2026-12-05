@@ -1,10 +1,11 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
 
-const API_URL = "http://localhost:5000/api/auth";
-const PROJECTS_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/auth`;
+const PROJECTS_URL = `${API_BASE_URL}/api/projects`;
 
 const avatarFiles = {
   "cool-cat": "Heartbroken.png",

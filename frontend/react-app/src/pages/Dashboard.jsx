@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -23,7 +24,7 @@ const Dashboard = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/projects", {
+      const res = await fetch(`${API_BASE_URL}/api/projects`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -54,7 +55,7 @@ const Dashboard = () => {
       // Fetch user names
       if (userIds.size > 0) {
         const usersRes = await fetch(
-          "http://localhost:5000/api/projects/users",
+          `${API_BASE_URL}/api/projects/users`,
           {
             method: "POST",
             headers: {

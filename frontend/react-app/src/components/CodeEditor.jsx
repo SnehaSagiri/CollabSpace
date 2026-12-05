@@ -1,13 +1,14 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./CodeEditor.css";
 import Editor from "@monaco-editor/react";
 
-const API_URL = "http://localhost:5000/api/projects";
-const AI_API_URL = "http://localhost:5000/api/ai/ask";
-const PROJECT_AI_API_URL = "http://localhost:5000/api/ai/project";
-const REVIEW_AI_API_URL = "http://localhost:5000/api/ai/review";
-const IMPACT_AI_URL = "http://localhost:5000/api/ai/impact";
+const API_URL = `${API_BASE_URL}/api/projects`;
+const AI_API_URL = `${API_BASE_URL}/api/ai/ask`;
+const PROJECT_AI_API_URL = `${API_BASE_URL}/api/ai/project`;
+const REVIEW_AI_API_URL = `${API_BASE_URL}/api/ai/review`;
+const IMPACT_AI_URL = `${API_BASE_URL}/api/ai/impact`;
 
 const MEMBER_COLORS = [
   { name: "Purple", className: "member-purple" },

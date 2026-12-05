@@ -1,8 +1,9 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Contact.css";
 
-const API_URL = "http://localhost:5000/api/contact";
+const API_URL = `${API_BASE_URL}/api/contact`;
 
 function Contact() {
   const navigate = useNavigate();

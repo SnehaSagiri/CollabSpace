@@ -1,8 +1,9 @@
+import { API_BASE_URL } from "../config/api";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./FileExplorer.css";
 
-const API_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/projects`;
 
 const FileExplorer = ({ projectId, token, onFileSelect, selectedFile }) => {
   const [files, setFiles] = useState([]);

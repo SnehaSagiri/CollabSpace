@@ -1,7 +1,8 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useCallback, useEffect, useState } from "react";
 import "./TaskBoard.css";
 
-const API_URL = "http://localhost:5000/api/projects";
+const API_URL = `${API_BASE_URL}/api/projects`;
 
 // =================================
 // MEMBER COLOR

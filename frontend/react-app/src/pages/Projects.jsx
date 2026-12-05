@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Projects.css";
@@ -23,7 +24,7 @@ const [selectedMembers, setSelectedMembers] = useState({});
       setLoading(true);
 
       const res = await fetch(
-        "http://localhost:5000/api/projects",
+        `${API_BASE_URL}/api/projects`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -66,7 +67,7 @@ const [selectedMembers, setSelectedMembers] = useState({});
       // Fetch names for project users
       if (userIds.size > 0) {
         const usersRes = await fetch(
-          "http://localhost:5000/api/projects/users",
+          `${API_BASE_URL}/api/projects/users`,
           {
             method: "POST",
             headers: {
@@ -118,7 +119,7 @@ const [selectedMembers, setSelectedMembers] = useState({});
 
     try {
       const res = await fetch(
-        "http://localhost:5000/api/projects",
+        `${API_BASE_URL}/api/projects`,
         {
           method: "POST",
           headers: {
@@ -159,7 +160,7 @@ const [selectedMembers, setSelectedMembers] = useState({});
 
     try {
       const res = await fetch(
-        "http://localhost:5000/api/projects/join",
+        `${API_BASE_URL}/api/projects/join`,
         {
           method: "POST",
           headers: {
@@ -211,7 +212,7 @@ const [selectedMembers, setSelectedMembers] = useState({});
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/projects/${projectId}/users/search?username=${encodeURIComponent(username)}`,
+        `${API_BASE_URL}/api/projects/${projectId}/users/search?username=${encodeURIComponent(username)}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -260,7 +261,7 @@ const [selectedMembers, setSelectedMembers] = useState({});
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/projects/${projectId}/add-member`,
+        `${API_BASE_URL}/api/projects/${projectId}/add-member`,
         {
           method: "POST",
           headers: {
@@ -314,7 +315,7 @@ alert(
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/projects/${projectId}`,
+        `${API_BASE_URL}/api/projects/${projectId}`,
         {
           method: "DELETE",
           headers: {
@@ -345,7 +346,7 @@ alert(
   const handleRegenerateCode = async (projectId) => {
     try {
       const res = await fetch(
-        `http://localhost:5000/api/projects/${projectId}/regenerate-code`,
+        `${API_BASE_URL}/api/projects/${projectId}/regenerate-code`,
         {
           method: "POST",
           headers: {
