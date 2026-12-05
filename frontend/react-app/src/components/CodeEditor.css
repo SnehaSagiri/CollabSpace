@@ -1,3 +1,4 @@
+
 /* =========================================================
    MAIN CODE EDITOR
    ========================================================= */
@@ -70,6 +71,27 @@
 }
 
 /* =========================================================
+   AI TOGGLE BUTTON
+   ========================================================= */
+
+.ai-toggle-button {
+  background: #333333 !important;
+  border: 1px solid #555555 !important;
+  color: #f5f5f5 !important;
+  border-radius: 6px;
+  padding: 7px 13px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-toggle-button:hover:not(:disabled),
+.ai-toggle-button.active {
+  background: #713f12 !important;
+  border-color: #f97316 !important;
+}
+
+/* =========================================================
    HISTORY BUTTON
    ========================================================= */
 
@@ -123,10 +145,6 @@
   min-width: 0;
   min-height: 0;
   height: 100%;
-}
-
-.editor-container-with-history {
-  flex: 1;
 }
 
 /* =========================================================
@@ -421,10 +439,6 @@
    CHANGED LINE HIGHLIGHTS
    ========================================================= */
 
-/*
-  Purple = member 1
-*/
-
 .monaco-editor .version-line-highlight.member-purple {
   background: rgba(168, 85, 247, 0.18);
 }
@@ -432,10 +446,6 @@
 .monaco-editor .version-line-gutter.member-purple {
   border-left: 3px solid #a855f7;
 }
-
-/*
-  Blue = member 2
-*/
 
 .monaco-editor .version-line-highlight.member-blue {
   background: rgba(59, 130, 246, 0.18);
@@ -445,10 +455,6 @@
   border-left: 3px solid #3b82f6;
 }
 
-/*
-  Green = member 3
-*/
-
 .monaco-editor .version-line-highlight.member-green {
   background: rgba(34, 197, 94, 0.18);
 }
@@ -456,10 +462,6 @@
 .monaco-editor .version-line-gutter.member-green {
   border-left: 3px solid #22c55e;
 }
-
-/*
-  Orange = member 4
-*/
 
 .monaco-editor .version-line-highlight.member-orange {
   background: rgba(249, 115, 22, 0.18);
@@ -469,10 +471,6 @@
   border-left: 3px solid #f97316;
 }
 
-/*
-  Red = member 5
-*/
-
 .monaco-editor .version-line-highlight.member-red {
   background: rgba(239, 68, 68, 0.18);
 }
@@ -480,10 +478,6 @@
 .monaco-editor .version-line-gutter.member-red {
   border-left: 3px solid #ef4444;
 }
-
-/*
-  Pink = member 6
-*/
 
 .monaco-editor .version-line-highlight.member-pink {
   background: rgba(236, 72, 153, 0.18);
@@ -493,10 +487,6 @@
   border-left: 3px solid #ec4899;
 }
 
-/*
-  Cyan = member 7
-*/
-
 .monaco-editor .version-line-highlight.member-cyan {
   background: rgba(6, 182, 212, 0.18);
 }
@@ -504,10 +494,6 @@
 .monaco-editor .version-line-gutter.member-cyan {
   border-left: 3px solid #06b6d4;
 }
-
-/*
-  Yellow = member 8
-*/
 
 .monaco-editor .version-line-highlight.member-yellow {
   background: rgba(234, 179, 8, 0.18);
@@ -517,10 +503,6 @@
   border-left: 3px solid #eab308;
 }
 
-/*
-  Indigo = member 9
-*/
-
 .monaco-editor .version-line-highlight.member-indigo {
   background: rgba(99, 102, 241, 0.18);
 }
@@ -528,10 +510,6 @@
 .monaco-editor .version-line-gutter.member-indigo {
   border-left: 3px solid #6366f1;
 }
-
-/*
-  Teal = member 10
-*/
 
 .monaco-editor .version-line-highlight.member-teal {
   background: rgba(20, 184, 166, 0.18);
@@ -541,10 +519,6 @@
   border-left: 3px solid #14b8a6;
 }
 
-/*
-  Coral = member 11
-*/
-
 .monaco-editor .version-line-highlight.member-coral {
   background: rgba(251, 113, 133, 0.18);
 }
@@ -552,10 +526,6 @@
 .monaco-editor .version-line-gutter.member-coral {
   border-left: 3px solid #fb7185;
 }
-
-/*
-  Violet = member 12
-*/
 
 .monaco-editor .version-line-highlight.member-violet {
   background: rgba(139, 92, 246, 0.18);
@@ -670,22 +640,409 @@
 }
 
 /* =========================================================
-   SCROLLBARS
+   AI ASSISTANT PANEL
    ========================================================= */
 
-.history-list::-webkit-scrollbar {
-  width: 8px;
+.ai-panel {
+  width: 360px;
+  min-width: 320px;
+  max-width: 420px;
+  height: 100%;
+  background: #252526;
+  border-left: 1px solid #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.history-list::-webkit-scrollbar-track {
+/* =========================================================
+   AI PANEL HEADER
+   ========================================================= */
+
+.ai-panel-header {
+  min-height: 62px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2d2d30;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.ai-panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ai-panel-header span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #999999;
+}
+
+.ai-close-button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #cccccc;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.ai-close-button:hover {
+  background: #3f3f46;
+  color: white;
+}
+
+/* =========================================================
+   AI PANEL CONTENT
+   ========================================================= */
+
+.ai-panel-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.ai-intro {
+  margin: 0 0 16px;
+  color: #b8b8b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   AI ACTION BUTTONS
+   ========================================================= */
+
+.ai-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ai-action-button {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #454545;
+  border-radius: 7px;
+  background: #303030;
+  color: #dddddd;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-action-button:hover:not(:disabled) {
+  background: #3a3a3a;
+  border-color: #777777;
+}
+
+.ai-action-button.selected {
+  background: #713f12;
+  border-color: #f97316;
+  color: #ffffff;
+}
+
+.ai-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   AI PROMPT
+   ========================================================= */
+
+.ai-prompt-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #dddddd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-prompt-input {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  padding: 11px;
+  border: 1px solid #454545;
+  border-radius: 7px;
+  outline: none;
+  background: #1e1e1e;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ai-prompt-input:focus {
+  border-color: #f97316;
+}
+
+.ai-prompt-input::placeholder {
+  color: #777777;
+}
+
+.ai-prompt-input:disabled {
+  opacity: 0.6;
+}
+
+/* =========================================================
+   AI RUN BUTTON
+   ========================================================= */
+
+.ai-run-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid #f97316;
+  border-radius: 7px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ai-run-button:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.ai-run-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   AI LOADING
+   ========================================================= */
+
+.ai-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  color: #bbbbbb;
+  font-size: 12px;
+}
+
+.ai-loading-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f97316;
+  animation: ai-pulse 1s infinite ease-in-out;
+}
+
+@keyframes ai-pulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+
+50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+/* =========================================================
+   AI ERROR
+   ========================================================= */
+
+.ai-error {
+  margin-top: 14px;
+  padding: 11px;
+  border: 1px solid #7f3030;
+  border-radius: 6px;
+  background: #3b2020;
+  color: #ffaaaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   AI RESPONSE
+   ========================================================= */
+
+.ai-response-section {
+  margin-top: 18px;
+  border: 1px solid #414141;
+  border-radius: 7px;
+  overflow: hidden;
   background: #1e1e1e;
 }
 
-.history-list::-webkit-scrollbar-thumb {
+.ai-response-header {
+  min-height: 42px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #303030;
+  border-bottom: 1px solid #414141;
+}
+
+.ai-response-header strong {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.ai-response-header button {
+  padding: 5px 9px;
+  border: 1px solid #555555;
+  border-radius: 5px;
+  background: #3a3a3a;
+  color: #dddddd;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ai-response-header button:hover {
+  background: #4a4a4a;
+}
+
+.ai-response {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: 13px;
+  color: #dddddd;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   SCROLLBARS
+   ========================================================= */
+
+.history-list::-webkit-scrollbar,
+.ai-panel-content::-webkit-scrollbar,
+.ai-response::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track,
+.ai-panel-content::-webkit-scrollbar-track,
+.ai-response::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.history-list::-webkit-scrollbar-thumb,
+.ai-panel-content::-webkit-scrollbar-thumb,
+.ai-response::-webkit-scrollbar-thumb {
   background: #555555;
   border-radius: 4px;
 }
 
-.history-list::-webkit-scrollbar-thumb:hover {
+.history-list::-webkit-scrollbar-thumb:hover,
+.ai-panel-content::-webkit-scrollbar-thumb:hover,
+.ai-response::-webkit-scrollbar-thumb:hover {
   background: #666666;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .ai-panel {
+    width: 310px;
+    min-width: 280px;
+  }
+
+.history-panel {
+    width: 300px;
+    min-width: 280px;
+  }
+
+.editor-header {
+    padding: 0 8px;
+  }
+
+.editor-actions {
+    gap: 5px;
+  }
+
+.editor-actions button {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 650px) {
+  .editor-workspace {
+    flex-wrap: wrap;
+  }
+
+.editor-container {
+    flex: 1 1 100%;
+    min-height: 300px;
+  }
+
+.ai-panel,
+  .history-panel {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: 45%;
+    min-height: 250px;
+  }
+
+.editor-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 55px;
+    gap: 8px;
+    padding: 8px;
+  }
+
+.editor-actions {
+    flex-wrap: wrap;
+  }
+}
+/* =========================================================
+   EMPTY CODE EDITOR STATE
+   ========================================================= */
+
+.editor-empty {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 12px;
+  background: rgba(210, 210, 210, 0.20);
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.editor-empty h2 {
+  color: #ffffff;
+}
+
+.editor-empty p {
+  color: #eeeeee;
 }

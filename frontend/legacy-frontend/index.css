@@ -557,3 +557,475 @@ ul li a:hover {
     margin-left: 15px;
     cursor: pointer;
 }
+
+
+/* =========================================
+   COLLABSPACE - DARK PREMIUM THEME
+========================================= */
+
+/* Main background */
+.main {
+    background: #0B0B0B;
+}
+
+/* Navigation */
+.navbar {
+    background: transparent;
+}
+
+ul li a {
+    color: #F1EDE6;
+}
+
+ul li a:hover {
+    color: #FF7A00;
+}
+
+/* Logo */
+.logo {
+    color: #FF7A00;
+}
+
+/* Search bar */
+.srch {
+    border-color: #FF7A00;
+    color: #F1EDE6;
+    background: #181818;
+}
+
+.srch::placeholder {
+    color: #A5A5A5;
+}
+
+.btn {
+    background: #FF7A00;
+    border-color: #FF7A00;
+    color: #FFFFFF;
+}
+
+.btn:hover {
+    background: #D6A15D;
+    border-color: #D6A15D;
+    color: #0B0B0B;
+}
+
+/* Hero section */
+.content {
+    color: #F1EDE6;
+}
+
+.content h1 {
+    color: #F1EDE6;
+}
+
+.content h2 {
+    color: #F1EDE6;
+}
+
+.content .par {
+    color: #A5A5A5;
+}
+
+.content span {
+    color: #FF7A00;
+}
+
+/* Get Started button */
+.content .cn {
+    background: #FF7A00;
+}
+
+.content .cn a {
+    color: #0B0B0B;
+}
+
+.cn:hover {
+    background: #D6A15D;
+}
+
+/* Typing animation */
+.typing-text {
+    color: #F1EDE6;
+    border-right-color: #FF7A00;
+}
+
+.typing-text .highlighted-text {
+    color: #FF7A00;
+}
+
+@keyframes blink-caret {
+    from, to {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: #FF7A00;
+    }
+}
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.form {
+    background: rgba(24, 24, 24, 0.96);
+    border: 1px solid #303030;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.form h2 {
+    background: transparent;
+    color: #F1EDE6;
+    border-bottom: 2px solid #FF7A00;
+}
+
+.form input {
+    color: #F1EDE6;
+    border-bottom-color: #555555;
+}
+
+.form input:focus {
+    border-bottom-color: #FF7A00;
+}
+
+.form input::placeholder {
+    color: #A5A5A5;
+}
+
+.form .link {
+    color: #A5A5A5;
+}
+
+.form .link a {
+    color: #FF7A00;
+}
+
+.form .link a:hover {
+    color: #D6A15D;
+}
+
+/* Login button */
+.btnn {
+    background: #FF7A00;
+    color: #FFFFFF;
+}
+
+.btnn:hover {
+    background: #D6A15D;
+    color: #0B0B0B;
+}
+
+/* Social icons */
+.icons a,
+.icons ion-icon {
+    color: #A5A5A5;
+}
+
+.icons ion-icon:hover {
+    color: #FF7A00;
+}
+
+/* =========================================
+   OTHER LANDING PAGE SECTIONS
+========================================= */
+
+.second-page,
+.third-page {
+    color: #F1EDE6;
+}
+
+.second-page .scrollable-content,
+.third-page .scrollable-content {
+    background: #181818;
+    border: 1px solid #303030;
+}
+
+.sp1 h2,
+.tp1 h2,
+.sp2 h1,
+.tp2 h1 {
+    color: #F1EDE6;
+}
+
+.sp1 p,
+.sp2 p,
+.tp1 p,
+.tp2 p {
+    color: #A5A5A5;
+}
+
+/* Project list */
+#projectList li {
+    background: #181818;
+    color: #F1EDE6;
+    border-left-color: #FF7A00;
+    border: 1px solid #303030;
+}
+
+
+#projectList button {
+    background: #FF7A00;
+    color: #FFFFFF;
+}
+
+#projectList button:hover {
+    background: #D6A15D;
+    color: #0B0B0B;
+}
+
+
+
+/* =========================================
+   COLLABSPACE LANDING PAGE POSITION FIXES
+========================================= */
+
+/* Navigation alignment */
+.navbar {
+    width: min(92%, 1500px);
+    height: 100px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.icon {
+    width: 180px;
+    height: 100px;
+    float: none;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Logo positioning */
+.logo {
+    padding: 0;
+    margin: 0;
+    float: none;
+    display: flex;
+    align-items: center;
+}
+
+.logo-image {
+    display: block;
+    width: 145px;
+    height: auto;
+    max-height: 90px;
+    object-fit: contain;
+}
+
+/* Navigation links */
+.menu {
+    width: auto;
+    height: 100px;
+    float: none;
+    display: flex;
+    align-items: center;
+}
+
+.menu ul {
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu ul li {
+    margin: 0;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* Remove unused search layout */
+.search,
+.srch {
+    display: none;
+}
+
+/* Main content positioning */
+.content {
+    width: min(92%, 1500px);
+    margin: 45px auto 0;
+    height: auto;
+    padding-bottom: 60px;
+    box-sizing: border-box;
+}
+
+/* Hero heading */
+.content h1 {
+    max-width: calc(100% - 390px);
+    padding-left: 0;
+    margin-top: 65px;
+    font-size: 48px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+/* Hero description */
+.content h2 {
+    max-width: calc(100% - 390px);
+    padding-left: 20px;
+    margin-top: 18px;
+    font-size: 24px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+}
+
+/* Get Started button */
+.content .cn {
+    margin-left: 180px;
+    margin-top: 22px;
+}
+
+/* Typing animation */
+.typing-text {
+    margin-left: 100px;
+    margin-top: 45px;
+    font-size: 35px;
+    max-width: calc(100% - 390px);
+}
+
+.typing-text .highlighted-text {
+    font-size: 42px;
+}
+
+/* Description below typing animation */
+.cont {
+    margin-left: 10px;
+    margin-top: 25px;
+    max-width: calc(100% - 390px);
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+/* Login box */
+.form {
+    width: 300px;
+    min-height: 380px;
+    height: auto;
+    box-sizing: border-box;
+    position: absolute;
+    top: 30px;
+    right: 0;
+    left: auto;
+    transform: none;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+/* Login heading */
+.form h2 {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px;
+}
+
+/* Login fields */
+.form input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Login button */
+.form button.btn {
+    width: 100%;
+    height: 45px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+/* Login links */
+.form .link {
+    font-size: 15px;
+}
+
+/* Responsive layout */
+@media (max-width: 1000px) {
+    .navbar {
+        width: 94%;
+    }
+
+    .menu ul {
+        gap: 20px;
+    }
+
+    .content {
+        width: 92%;
+    }
+
+    .content h1,
+    .content h2,
+    .typing-text,
+    .cont {
+        max-width: 100%;
+    }
+
+    .form {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 40px auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .icon {
+        justify-content: center;
+        width: 100%;
+        height: 85px;
+    }
+
+    .menu {
+        height: auto;
+    }
+
+    .menu ul {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .content {
+        margin-top: 35px;
+    }
+
+    .content h1 {
+        font-size: 34px;
+        margin-top: 30px;
+    }
+
+    .content h2 {
+        font-size: 19px;
+        padding-left: 0;
+    }
+
+    .content .cn {
+        margin-left: 0;
+    }
+
+    .typing-text {
+        margin-left: 0;
+        font-size: 25px;
+    }
+
+    .typing-text .highlighted-text {
+        font-size: 30px;
+    }
+
+    .cont {
+        margin-left: 0;
+        font-size: 18px;
+    }
+}

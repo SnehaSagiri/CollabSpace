@@ -1,0 +1,292 @@
+
+/* ==============================
+   COLLABSPACE ABOUT PAGE
+============================== */
+
+.about-page {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #080808;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+/* BACKGROUND VIDEO */
+
+.about-video-container {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.about-background-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+
+.about-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.78),
+    rgba(0, 0, 0, 0.92)
+  );
+}
+
+/* NAVBAR */
+
+.about-navbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 7%;
+  background: rgba(8, 8, 8, 0.88);
+  border-bottom: 1px solid rgba(255, 122, 0, 0.15);
+}
+
+.about-logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.about-logo img {
+  width: 150px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.about-logo span {
+  color: #ff7a00;
+}
+
+.about-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-nav-actions button {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #dddddd;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.about-nav-actions button:hover {
+  color: #ff7a00;
+  border-color: #ff7a00;
+}
+
+/* MAIN CONTENT */
+
+.about-content {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 0 80px;
+}
+
+/* LOGO IMAGE */
+
+.about-brand-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.about-brand-image img {
+  width: 210px;
+  max-width: 65%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* HEADING */
+
+.about-heading {
+  text-align: center;
+  margin: 15px 0 55px;
+}
+
+.about-heading > span {
+  color: #ff7a00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.about-heading h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 800;
+  margin: 15px 0;
+  color: #ffffff;
+}
+
+.about-heading h1 span {
+  color: #ff7a00;
+}
+
+.about-heading p {
+  color: #aaaaaa;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* FEATURE CARDS */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-card {
+  min-height: 245px;
+  padding: 30px 26px;
+  background: rgba(18, 18, 18, 0.94);
+  border: 1px solid #292929;
+  border-radius: 12px;
+  cursor: default;
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff7a00;
+  background: #17130f;
+}
+
+/* ICONS */
+
+.about-card-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 122, 0, 0.13);
+  border: 1px solid rgba(255, 122, 0, 0.3);
+  border-radius: 12px;
+  color: #ff7a00;
+  font-size: 25px;
+  margin-bottom: 22px;
+  transition: 0.3s ease;
+}
+
+.about-card:hover .about-card-icon {
+  background: #ff7a00;
+  color: #111;
+  border-color: #ff7a00;
+}
+
+/* CARD TEXT */
+
+.about-card h2 {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 13px;
+  font-weight: 700;
+}
+
+.about-card p {
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .about-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-content {
+    width: 90%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .about-navbar {
+    padding: 16px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .about-logo {
+    font-size: 22px;
+  }
+
+  .about-nav-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .about-nav-actions button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .about-card {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .about-heading {
+    margin-bottom: 35px;
+  }
+
+  .about-heading p {
+    font-size: 13px;
+  }
+}
+
+.about-brand-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.about-brand-image img {
+  width: 210px;
+  max-width: 65%;
+  height: auto;
+  object-fit: contain;
+}

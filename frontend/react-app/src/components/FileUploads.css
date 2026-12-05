@@ -83,7 +83,7 @@
   border: 1px solid #dedede;
   border-radius: 8px;
 
-  background: #fff;
+  background: #e5e5e5;
   color: #222;
   font-size: 14px;
 
@@ -130,8 +130,9 @@
 }
 
 .collab-file-uploads__item:hover {
-  border-color: #d1d1d1;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  background: #dcdcdc;
+  border-color: #c5c5c5;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- FILE MAIN ---------- */
@@ -211,7 +212,7 @@
   border: 1px solid #dedede;
   border-radius: 6px;
 
-  background: #fff;
+  background: #eeeeee;
   color: #333;
 
   font-size: 12px;
@@ -282,7 +283,7 @@
 
   overflow: hidden;
 
-  background: #fff;
+  background: #eeeeee;
   border-radius: 12px;
 
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
@@ -368,4 +369,63 @@
   .collab-file-uploads__action {
     flex: 1;
   }
+}
+
+/* LIGHT GREY UPLOAD FILE CARDS */
+
+/* ---------- TRANSLUCENT UPLOAD DESIGN ---------- */
+
+.collab-file-uploads__item {
+  background: rgba(220, 220, 220, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 9px;
+}
+
+.collab-file-uploads__item:hover {
+  background: rgba(220, 220, 220, 0.84) !important;
+  border-color: rgba(255, 122, 0, 0.5) !important;
+  box-shadow: none !important;
+}
+
+/* File information */
+.collab-file-uploads__name {
+  color: #171717 !important;
+}
+
+.collab-file-uploads__path {
+  color: #555 !important;
+}
+
+.collab-file-uploads__meta {
+  color: #777 !important;
+}
+
+/* File icons */
+.collab-file-uploads__icon {
+  background: rgba(190, 190, 190, 0.55) !important;
+}
+
+/* Keep action buttons on the right */
+.collab-file-uploads__actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* Make Project Files heading visible on dark video background */
+
+.collab-file-uploads .collab-file-uploads__title {
+  color: #ffffff !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.collab-file-uploads .collab-file-uploads__subtitle {
+  color: rgba(255, 255, 255, 0.75) !important;
 }

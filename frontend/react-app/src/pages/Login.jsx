@@ -1,3 +1,4 @@
+
 import "./Login.css";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +8,6 @@ const Login = ({ setUserToken, setUserId }) => {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -17,10 +17,7 @@ const Login = ({ setUserToken, setUserId }) => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
@@ -47,297 +44,289 @@ const Login = ({ setUserToken, setUserId }) => {
 
       {/* Background video */}
       <div className="container">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="background-clip"
-        >
-          <source
-            src="/images/video webpage2.mp4"
-            type="video/mp4"
-          />
-          Your browser does not support the video tag.
+        <video autoPlay muted loop playsInline className="background-clip">
+          <source src="/images/video webpage2.mp4" type="video/mp4" />
         </video>
       </div>
 
-      <div className="main">
+      {/* LANDING PAGE */}
+      <main className="main" id="about">
 
         {/* NAVBAR */}
-        <div className="navbar">
-
-          <div className="icon">
-            <h2 className="logo">
-              <img
-                src="/images/CollabSpace logoo.png"
-                alt="CollabSpace"
-              />
-            </h2>
-          </div>
+        <nav className="navbar">
+          <a className="brand" href="#about">
+            <img
+              src="/images/collabspace-logo.png"
+              alt="CollabSpace"
+            />
+          </a>
 
           <div className="menu">
-            <ul>
-              <li>
-                <a href="#about">ABOUT</a>
-              </li>
-
-              <li>
-                <a href="#service">SERVICE</a>
-              </li>
-
-              <li>
-                <a href="#design">DESIGN</a>
-              </li>
-
-              <li>
-                <a href="#contact">CONTACT</a>
-              </li>
-            </ul>
+            <a href="#about">HOME</a>
+            <a href="#service">FEATURES</a>
+            <a href="#design">AI TOOLS</a>
+            <a href="#contact">GET STARTED</a>
           </div>
+        </nav>
 
-          <div className="search">
-            <input
-              className="srch"
-              type="search"
-              placeholder="type To text"
-            />
-            <button className="btn" type="button">
-              Search
+        {/* HERO SECTION */}
+        <section className="content">
+
+          {/* LEFT SIDE */}
+          <div className="hero-copy">
+
+            <p className="eyebrow">ONE WORKSPACE. ONE TEAM.</p>
+
+            <h1>
+  Build together.
+  <br />
+  <span className="typing-heading">
+    Create without limits.
+  </span>
+</h1>
+
+            <p className="hero-description">
+              CollabSpace brings your team, projects and code together.
+              Manage tasks, share files, collaborate on code and use
+              AI-powered tools — all in one workspace.
+            </p>
+
+            <button
+              className="get-started"
+              type="button"
+              onClick={() => navigate("/signup")}
+            >
+              Get Started <span>→</span>
             </button>
+
+            <div className="hero-caption">
+              <span className="caption-line"></span>
+              <p>Plan. Collaborate. Build.</p>
+            </div>
+
           </div>
 
-        </div>
+          {/* RIGHT SIDE - LOGIN */}
+          <div className="login-card">
 
+            <div className="login-heading">
+              <p className="eyebrow">WELCOME BACK</p>
+              <h2>Login to CollabSpace</h2>
+              <p>Continue where your team left off.</p>
+            </div>
 
-        {/* MAIN CONTENT */}
-        <div className="content">
+            <form onSubmit={handleLogin} className="login-form">
 
-          <h1>
-            Discover a smarter way to collaborate
-          </h1>
-
-          <h2>
-            CollabSpace empowers teams to collaborate effectively and manage
-            <br />
-            projects with ease through its secure and user-friendly platform.
-          </h2>
-
-          <button
-            className="cn"
-            type="button"
-            onClick={() => navigate("/signup")}
-          >
-            Get Started
-          </button>
-
-          <br />
-
-          {/* Typing text */}
-          <div className="typing-text">
-            <p>
-              Build the Future{" "}
-              <span className="highlighted-text">
-                Together
-              </span>
-            </p>
-          </div>
-
-          <div className="cont">
-            <p>
-              Develop, review, and debug code in a shared environment.
-              Collaborate seamlessly
-              <br />
-              both online and offline. Communicate efficiently and leave
-              feedback to resolve issues.
-            </p>
-          </div>
-
-
-          {/* LOGIN FORM */}
-          <div className="form">
-
-            <h2>Login Here</h2>
-
-            <form onSubmit={handleLogin}>
-
+              <label htmlFor="login-email">Email address</label>
               <input
+                id="login-email"
                 type="email"
-                placeholder="Enter Email address"
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
 
+              <label htmlFor="login-password">Password</label>
               <input
+                id="login-password"
                 type="password"
-                placeholder="Enter password"
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
 
-              <p className="link">
-                <a href="#forgot-password">
-                  Forgot password?
-                </a>
-              </p>
-
-              <button
-                type="submit"
-                className="btnn"
-              >
+              <button type="submit" className="login-button">
                 Login
               </button>
 
             </form>
 
-            <p className="link">
-              Don't have an account
-              <br />
-
+            <p className="signup-prompt">
+              Don't have an account?{" "}
               <a
-                href="#signup"
+                href="/signup"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate("/signup");
                 }}
               >
-                Sign up
-              </a>{" "}
-              here
+                Create an account
+              </a>
             </p>
 
-            <p className="liw">
-              Log in with
+          </div>
+        </section>
+
+        <div className="scroll-indicator">
+          <span></span>
+          Explore CollabSpace
+        </div>
+
+      </main>
+
+      {/* FEATURES SECTION */}
+      <section className="features-section" id="service">
+
+        <div className="section-heading">
+          <p className="eyebrow">WHAT YOU CAN DO</p>
+          <h2>Everything your team needs.</h2>
+          <p>
+            Keep your projects organized and your development workflow
+            connected in one place.
+          </p>
+        </div>
+
+        <div className="feature-grid">
+
+          <article className="feature-card">
+            <span className="feature-number">01</span>
+            <div className="feature-symbol">◈</div>
+            <h3>Project Management</h3>
+            <p>
+              Create projects, organize tasks, track progress and
+              manage your team's work from one workspace.
             </p>
+          </article>
 
-            <div className="icons">
-              <a href="#google">
-                <ion-icon name="logo-google"></ion-icon>
-              </a>
+          <article className="feature-card">
+            <span className="feature-number">02</span>
+            <div className="feature-symbol">⌘</div>
+            <h3>Team Collaboration</h3>
+            <p>
+              Invite members and manage project access with
+              Owner, Admin, Editor and Viewer roles.
+            </p>
+          </article>
 
-              <a href="#twitter">
-                <ion-icon name="logo-twitter"></ion-icon>
-              </a>
+          <article className="feature-card">
+            <span className="feature-number">03</span>
+            <div className="feature-symbol">⌁</div>
+            <h3>Code & File Management</h3>
+            <p>
+              Organize project files, work with code in the
+              integrated editor and keep track of code versions.
+            </p>
+          </article>
 
-              <a href="#facebook">
-                <ion-icon name="logo-facebook"></ion-icon>
-              </a>
+          <article className="feature-card">
+            <span className="feature-number">04</span>
+            <div className="feature-symbol">◉</div>
+            <h3>Team Communication</h3>
+            <p>
+              Use project chat and activity logs to follow
+              discussions and keep track of project updates.
+            </p>
+          </article>
 
-              <a href="#instagram">
-                <ion-icon name="logo-instagram"></ion-icon>
-              </a>
+        </div>
+      </section>
 
-              <a href="#skype">
-                <ion-icon name="logo-skype"></ion-icon>
-              </a>
+      {/* AI TOOLS SECTION */}
+      <section className="ai-section" id="design">
+
+        <div className="ai-content">
+          <p className="eyebrow">DEVELOP SMARTER</p>
+
+          <h2>
+            Meet your AI-powered
+            <br />
+            coding assistant.
+          </h2>
+
+          <p className="ai-description">
+            Get help with your code directly inside CollabSpace.
+            Use AI assistance to understand code, find issues and
+            improve your development workflow.
+          </p>
+
+          <div className="ai-tools-grid">
+            <div className="ai-tool">
+              <span>01</span>
+              <div>
+                <h3>Explain</h3>
+                <p>Understand unfamiliar code.</p>
+              </div>
             </div>
 
+            <div className="ai-tool">
+              <span>02</span>
+              <div>
+                <h3>Debug</h3>
+                <p>Get help identifying code issues.</p>
+              </div>
+            </div>
+
+            <div className="ai-tool">
+              <span>03</span>
+              <div>
+                <h3>Generate</h3>
+                <p>Generate code with AI assistance.</p>
+              </div>
+            </div>
+
+            <div className="ai-tool">
+              <span>04</span>
+              <div>
+                <h3>Refactor</h3>
+                <p>Improve existing code.</p>
+              </div>
+            </div>
+
+            <div className="ai-tool">
+              <span>05</span>
+              <div>
+                <h3>Code Review</h3>
+                <p>Get AI-assisted code feedback.</p>
+              </div>
+            </div>
+
+            <div className="ai-tool">
+              <span>06</span>
+              <div>
+                <h3>Impact Analysis</h3>
+                <p>Explore potential code-change impacts.</p>
+              </div>
+            </div>
           </div>
-
-        </div>
-      </div>
-
-
-      {/* SECOND PAGE */}
-      <div className="second-page" id="service">
-
-        <div className="sp1">
-
-          <h2>
-            Build your projects
-          </h2>
-
-          <br />
-
-          <p>
-            Collaboratively plan, allocate resources, assign tasks,
-            <br />
-            and schedule activities to ensure seamless project execution
-          </p>
-
         </div>
 
-        <div className="sp2">
-
-          <h1>
-            Code and Analyze
-          </h1>
-
-          <br />
-
-          <p>
-            Utilize integrated tools for collaborative coding,
-            real-time updates,
-            <br />
-            and built-in features for analyzing and
-            <br />
-            visualizing code performance and patterns.
-          </p>
-
-          <div className="video-container">
-
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="video"
-            >
-              <source
-                src="/images/video webpage 3.mp4"
-                type="video/mp4"
-              />
-            </video>
-
+        <div className="ai-visual">
+          <video autoPlay muted loop playsInline>
+            <source src="/images/video webpage 4.mp4" type="video/mp4" />
+          </video>
+          <div className="ai-visual-overlay">
+            <span className="status-dot"></span>
+            AI ASSISTANCE
           </div>
-
         </div>
 
-      </div>
+      </section>
 
+      {/* GET STARTED SECTION */}
+      <footer className="contact-section" id="contact">
+        <p className="eyebrow">YOUR TEAM'S WORKSPACE</p>
 
-      {/* THIRD PAGE */}
-      <div className="third-page" id="contact">
+        <h2>Great things happen when teams build together.</h2>
 
-        <div className="tp1">
+        <p>
+          Bring your projects, code and collaboration into one place.
+        </p>
 
-          <h2>
-            Report Publishing
-          </h2>
+        <button
+          className="get-started footer-button"
+          type="button"
+          onClick={() => navigate("/signup")}
+        >
+          Create Your Account <span>→</span>
+        </button>
 
-          <br />
-
-          <p>
-            Generate detailed code reports with customizable templates,
-            <br />
-            incorporate peer reviews, and export in various formats
-            <br />
-            with options for public or restricted access.
-          </p>
-
+        <div className="footer-bottom">
+          <img src="/images/collabspace-logo.png" alt="CollabSpace" />
+          <p>© 2026 CollabSpace. Built for collaboration.</p>
         </div>
-
-        <div className="tp2">
-
-          <h1>
-            Collaborate and Communicate
-          </h1>
-
-          <br />
-
-          <p>
-            Use integrated messaging, discussion boards, and task management
-            <br />
-            tools with deadlines and notifications to streamline
-            <br />
-            coding teamwork and track progress.
-          </p>
-
-        </div>
-
-      </div>
+      </footer>
 
     </div>
   );

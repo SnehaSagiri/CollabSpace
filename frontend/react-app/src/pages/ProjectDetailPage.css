@@ -1,29 +1,57 @@
+
 /* =================================
    PROJECT SPACE
-   BLACK + WHITE + ORANGE
 ================================= */
 
 .project-page {
+  position: relative;
   min-height: 100vh;
-  background: #000000;
+  background: transparent !important;
+  isolation: isolate;
   color: #ffffff;
-  padding: 30px 40px;
-  box-sizing: border-box;
 }
 
+/* Background video */
+.project-background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Very light overlay - NO BLUR */
+.project-video-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* All page content above video */
+.project-page-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
 
 /* =================================
    PROJECT HEADER
 ================================= */
 
 .project-header {
-  background: #0a0a0a;
-  border: 1px solid #252525;
+  background: rgba(10, 10, 10, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-left: 4px solid #ff7200;
   border-radius: 12px;
   padding: 26px 30px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 .project-header h1 {
@@ -35,7 +63,7 @@
 
 .project-header p {
   margin: 0 0 20px;
-  color: #999999;
+  color: #eeeeee;
   font-size: 20px;
 }
 
@@ -56,7 +84,6 @@
 .back-button:hover {
   color: #ffffff;
 }
-
 
 /* =================================
    TEAM MEMBERS
@@ -84,22 +111,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-
-  background: #111111;
-  border: 1px solid #333333;
+  background: rgba(17, 17, 17, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 7px;
-
   padding: 8px 11px;
-
   color: #ffffff;
   font-size: 16.5px;
-
   transition: 0.2s ease;
 }
 
 .team-member:hover {
   border-color: #ff7200;
-  background: #171717;
+  background: rgba(30, 30, 30, 0.4);
 }
 
 /* =================================
@@ -110,13 +133,10 @@
   border: none;
   background: #ff7200;
   color: #000000;
-
   border-radius: 5px;
   padding: 4px 9px;
-
   font-size: 18px;
   font-weight: 700;
-
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -126,7 +146,6 @@
   color: #000000;
 }
 
-
 /* =================================
    PROJECT TABS
 ================================= */
@@ -135,37 +154,31 @@
   display: flex;
   align-items: center;
   gap: 6px;
-
-  background: #0a0a0a;
-  border: 1px solid #252525;
+  background: rgba(10, 10, 10, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 10px;
-
   padding: 6px;
   margin-bottom: 20px;
-
   overflow-x: auto;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 .project-tabs button {
   border: none;
   background: transparent;
-
   color: #ffffff;
-
   padding: 10px 16px;
   border-radius: 6px;
-
   font-size: 18px;
   font-weight: 600;
-
   cursor: pointer;
   white-space: nowrap;
-
   transition: 0.2s ease;
 }
 
 .project-tabs button:hover {
-  background: #1a1a1a;
+  background: rgba(255, 114, 0, 0.2);
   color: #ff7200;
 }
 
@@ -174,48 +187,41 @@
   color: #000000;
 }
 
-
 /* =================================
    CODE WORKSPACE
 ================================= */
 
 .code-workspace {
   display: grid;
-
   grid-template-columns: 280px 1fr;
-
+  width: 100%;
+  height: 75vh;
   min-height: 600px;
-
-  background: #000000;
-
-  border: 1px solid #333333;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 14px;
-
   overflow: hidden;
-
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-
 /* =================================
-   OTHER TABS
+   OTHER TABS: CHAT, TASKS, ROLES,
+   UPLOADS AND ACTIVITY
 ================================= */
 
 .project-tab-content {
   min-height: 500px;
-
-  background: #111111;
-
-  border: 1px solid #333333;
+  background: rgba(10, 10, 10, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 14px;
-
   padding: 25px;
-
   box-sizing: border-box;
-
   color: #ffffff;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
-
 
 /* =================================
    LOADING
@@ -223,17 +229,13 @@
 
 .project-loading {
   min-height: 100vh;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #000000;
   color: #ffffff;
-
   font-size: 18px;
 }
-
 
 /* =================================
    ERROR
@@ -241,15 +243,12 @@
 
 .project-error {
   min-height: 100vh;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   background: #000000;
   color: #ffffff;
-
   text-align: center;
 }
 
@@ -265,16 +264,11 @@
 
 .project-error button {
   border: none;
-
   background: #ff7200;
   color: #000000;
-
   padding: 10px 18px;
-
   border-radius: 8px;
-
   font-weight: 700;
-
   cursor: pointer;
 }
 
@@ -282,54 +276,9 @@
   background: #ffffff;
 }
 
-
 /* =================================
-   RESPONSIVE
+   COMPLETION SECTION
 ================================= */
-
-@media (max-width: 900px) {
-
-  .project-page {
-    padding: 20px;
-  }
-
-  .code-workspace {
-    grid-template-columns: 220px 1fr;
-  }
-
-  .project-tabs {
-    overflow-x: auto;
-  }
-
-  .project-tabs button {
-    white-space: nowrap;
-  }
-}
-
-
-@media (max-width: 650px) {
-
-  .project-page {
-    padding: 15px;
-  }
-
-  .project-header {
-    padding: 20px;
-  }
-
-  .project-header h1 {
-    font-size: 34px;
-  }
-
-  .code-workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .team-members {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
 
 .project-completion-section {
   display: flex;
@@ -382,4 +331,135 @@
 
 .download-project-button:hover {
   background: #15803d;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .project-page {
+    padding: 20px;
+  }
+
+  .code-workspace {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .project-tabs {
+    overflow-x: auto;
+  }
+
+  .project-tabs button {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 650px) {
+  .project-page {
+    padding: 15px;
+  }
+
+  .project-header {
+    padding: 20px;
+  }
+
+  .project-header h1 {
+    font-size: 34px;
+  }
+
+  .code-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .team-members {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* Modern Lucide icon alignment */
+
+.project-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.project-tabs button svg {
+  stroke-width: 1.8;
+  transition: color 0.2s ease;
+}
+
+.project-tabs button.active svg {
+  color: #ff7a00;
+}
+
+.back-button,
+.complete-project-button,
+.reopen-project-button,
+.download-project-button,
+.remove-member-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.team-member-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-member-name svg {
+  color: #ff7a00;
+  stroke-width: 1.8;
+}
+
+.status-completed,
+.status-in-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-completed svg {
+  color: #22c55e;
+}
+
+.status-in-progress svg {
+  color: #ff9d36;
+}
+
+
+/* Reopen Project Button */
+.reopen-project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 18px;
+  background: rgba(255, 114, 0, 0.10);
+  color: #ff7200;
+  border: 1px solid rgba(255, 114, 0, 0.45);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.reopen-project-button:hover {
+  background: rgba(255, 114, 0, 0.20);
+  border-color: #ff7200;
+}
+
+.reopen-project-button svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+  flex-shrink: 0;
 }

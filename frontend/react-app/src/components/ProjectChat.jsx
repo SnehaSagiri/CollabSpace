@@ -1,4 +1,6 @@
+
 import React, {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -6,63 +8,46 @@ import React, {
 
 import "./ProjectChat.css";
 
-const API_URL =
-  "http://localhost:5000/api/projects";
+const API_URL = "http://localhost:5000/api/projects";
 
 const ProjectChat = ({
   projectId,
   token,
   teamMembers = [],
 }) => {
-  const [messages, setMessages] =
-    useState([]);
+  const [messages, setMessages] = useState([]);
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [editingMessage, setEditingMessage] = useState(null);
+  const [editText, setEditText] = useState("");
 
-  const [message, setMessage] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(true);
-
-  const [sending, setSending] =
-    useState(false);
-
-  const [editingMessage, setEditingMessage] =
-    useState(null);
-
-  const [editText, setEditText] =
-    useState("");
-
-  const messagesEndRef =
-    useRef(null);
+  const messagesEndRef = useRef(null);
 
   // =================================
   // GET CURRENT USER ID
   // =================================
 
-  const currentUserId =
-    localStorage.getItem("userId");
+  const currentUserId = localStorage.getItem("userId");
 
   // =================================
   // AUTH HEADERS
   // =================================
 
-  const getAuthHeaders = () => {
-    const storedToken =
-      localStorage.getItem("token");
-
-    const activeToken =
-      token || storedToken;
+  const getAuthHeaders = useCallback(() => {
+    const storedToken = localStorage.getItem("token");
+    const activeToken = token || storedToken;
 
     return {
       Authorization: `Bearer ${activeToken}`,
     };
-  };
+  }, [token]);
 
   // =================================
   // FETCH CHAT
   // =================================
 
-  const fetchMessages = async () => {
+  const fetchMessages = useCallback(async () => {
     if (!projectId) return;
 
     try {
@@ -76,43 +61,39 @@ const ProjectChat = ({
         }
       );
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
-        console.log("CHAT RESPONSE:", response.status, data);
+      console.log("CHAT RESPONSE:", response.status, data);
 
       if (!response.ok) {
-  console.error("CHAT SERVER ERROR:", {
-    status: response.status,
-    statusText: response.statusText,
-    data,
-  });
+        console.error("CHAT SERVER ERROR:", {
+          status: response.status,
+          statusText: response.statusText,
+          data,
+        });
 
-  throw new Error(
-    data.message ||
-      data.error ||
-      `Server error: ${response.status}`
-  );
-}
+        throw new Error(
+          data.message ||
+          data.error ||
+          `Server error: ${response.status}`
+        );
+      }
 
-      setMessages(
-        Array.isArray(data) ? data : []
-      );
+      setMessages(Array.isArray(data) ? data : []);
+
     } catch (err) {
-      console.error(
-        "Error loading chat:",
-        err
-      );
+      console.error("Error loading chat:", err);
+
     } finally {
       setLoading(false);
     }
-  };
+  }, [projectId, getAuthHeaders]);
 
   useEffect(() => {
     if (projectId && token) {
       fetchMessages();
     }
-  }, [projectId, token]);
+  }, [projectId, token, fetchMessages]);
 
   // =================================
   // AUTO SCROLL
@@ -129,8 +110,7 @@ const ProjectChat = ({
   // =================================
 
   const sendMessage = async () => {
-    const trimmedMessage =
-      message.trim();
+    const trimmedMessage = message.trim();
 
     if (!trimmedMessage || sending) {
       return;
@@ -143,42 +123,31 @@ const ProjectChat = ({
         `${API_URL}/${projectId}/chat`,
         {
           method: "POST",
-
           headers: {
             ...getAuthHeaders(),
-            "Content-Type":
-              "application/json",
+            "Content-Type": "application/json",
           },
-
           body: JSON.stringify({
             message: trimmedMessage,
           }),
         }
       );
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          data.message ||
-            "Failed to send message"
+          data.message || "Failed to send message"
         );
       }
 
-      setMessages((prev) => [
-        ...prev,
-        data,
-      ]);
-
+      setMessages((prev) => [...prev, data]);
       setMessage("");
-    } catch (err) {
-      console.error(
-        "Error sending message:",
-        err
-      );
 
+    } catch (err) {
+      console.error("Error sending message:", err);
       alert(err.message);
+
     } finally {
       setSending(false);
     }
@@ -189,16 +158,10 @@ const ProjectChat = ({
   // =================================
 
   const handleKeyDown = (e) => {
-    if (
-      e.key === "Enter" &&
-      !e.shiftKey
-    ) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
 
-      if (
-        message.trim() &&
-        !sending
-      ) {
+      if (message.trim() && !sending) {
         sendMessage();
       }
     }
@@ -208,13 +171,10 @@ const ProjectChat = ({
   // DELETE MESSAGE
   // =================================
 
-  const deleteMessage = async (
-    messageId
-  ) => {
-    const confirmed =
-      window.confirm(
-        "Delete this message?"
-      );
+  const deleteMessage = async (messageId) => {
+    const confirmed = window.confirm(
+      "Delete this message?"
+    );
 
     if (!confirmed) return;
 
@@ -223,33 +183,24 @@ const ProjectChat = ({
         `${API_URL}/chat/${messageId}`,
         {
           method: "DELETE",
-
           headers: getAuthHeaders(),
         }
       );
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          data.message ||
-            "Failed to delete message"
+          data.message || "Failed to delete message"
         );
       }
 
       setMessages((prev) =>
-        prev.filter(
-          (msg) =>
-            msg._id !== messageId
-        )
-      );
-    } catch (err) {
-      console.error(
-        "Error deleting message:",
-        err
+        prev.filter((msg) => msg._id !== messageId)
       );
 
+    } catch (err) {
+      console.error("Error deleting message:", err);
       alert(err.message);
     }
   };
@@ -277,13 +228,9 @@ const ProjectChat = ({
   // =================================
 
   const saveEdit = async () => {
-    const trimmedText =
-      editText.trim();
+    const trimmedText = editText.trim();
 
-    if (
-      !trimmedText ||
-      !editingMessage
-    ) {
+    if (!trimmedText || !editingMessage) {
       return;
     }
 
@@ -292,44 +239,34 @@ const ProjectChat = ({
         `${API_URL}/chat/${editingMessage._id}`,
         {
           method: "PUT",
-
           headers: {
             ...getAuthHeaders(),
-            "Content-Type":
-              "application/json",
+            "Content-Type": "application/json",
           },
-
           body: JSON.stringify({
             message: trimmedText,
           }),
         }
       );
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          data.message ||
-            "Failed to edit message"
+          data.message || "Failed to edit message"
         );
       }
 
       setMessages((prev) =>
         prev.map((msg) =>
-          msg._id === data._id
-            ? data
-            : msg
+          msg._id === data._id ? data : msg
         )
       );
 
       cancelEditing();
-    } catch (err) {
-      console.error(
-        "Error editing message:",
-        err
-      );
 
+    } catch (err) {
+      console.error("Error editing message:", err);
       alert(err.message);
     }
   };
@@ -341,9 +278,7 @@ const ProjectChat = ({
   const formatDate = (date) => {
     if (!date) return "";
 
-    return new Date(
-      date
-    ).toLocaleString([], {
+    return new Date(date).toLocaleString([], {
       dateStyle: "short",
       timeStyle: "short",
     });
@@ -353,42 +288,40 @@ const ProjectChat = ({
   // MEMBER COLOR
   // =================================
 
-  const getMemberColor = (
-    userId
-  ) => {
-    if (!userId) {
-      return "#ff7200";
-    }
+  const getMemberColor = (userId) => {
+    if (!userId) return "#ff7200";
 
     const colors = [
-      "#ff7200",
-      "#00bcd4",
-      "#9c27b0",
-      "#4caf50",
-      "#e91e63",
-      "#3f51b5",
-      "#ffc107",
-      "#00a884",
-      "#ff4d4d",
-      "#7c4dff",
+      "#FF7200",
+      "#00BCD4",
+      "#9C27B0",
+      "#4CAF50",
+      "#E91E63",
+      "#3F51B5",
+      "#FFC107",
+      "#00A884",
+      "#FF4D4D",
+      "#7C4DFF",
+      "#26A69A",
+      "#EC407A",
+      "#5C6BC0",
+      "#D4A017",
+      "#8D6E63",
+      "#29B6F6",
+      "#AB47BC",
+      "#66BB6A",
+      "#EF5350",
+      "#78909C",
     ];
 
+    const id = String(userId);
     let hash = 0;
 
-    for (
-      let i = 0;
-      i < userId.length;
-      i++
-    ) {
-      hash =
-        userId.charCodeAt(i) +
-        ((hash << 5) - hash);
+    for (let i = 0; i < id.length; i++) {
+      hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
     }
 
-    return colors[
-      Math.abs(hash) %
-        colors.length
-    ];
+    return colors[hash % colors.length];
   };
 
   // =================================
@@ -398,35 +331,23 @@ const ProjectChat = ({
   return (
     <div className="project-chat">
 
-      {/* =================================
-          HEADER
-      ================================= */}
+      {/* HEADER */}
 
       <div className="chat-header">
-
         <div>
-          <h2>
-            Team Chat
-          </h2>
-
+          <h2>Team Chat</h2>
           <p>
-            Communicate with your
-            project members.
+            Communicate with your project members.
           </p>
         </div>
 
         <div className="chat-member-count">
           {teamMembers.length}{" "}
-          {teamMembers.length === 1
-            ? "member"
-            : "members"}
+          {teamMembers.length === 1 ? "member" : "members"}
         </div>
-
       </div>
 
-      {/* =================================
-          MESSAGES
-      ================================= */}
+      {/* MESSAGES */}
 
       <div className="chat-messages">
 
@@ -439,109 +360,142 @@ const ProjectChat = ({
         ) : messages.length === 0 ? (
 
           <div className="chat-empty">
-
             <div className="chat-empty-icon">
               💬
             </div>
 
-            <h3>
-              No messages yet
-            </h3>
+            <h3>No messages yet</h3>
 
             <p>
-              Start the conversation
-              with your team.
+              Start the conversation with your team.
             </p>
-
           </div>
 
         ) : (
 
           messages.map((msg) => {
-
             const senderId =
               msg.sender?._id ||
               msg.sender ||
               "";
 
             const isOwnMessage =
-              String(senderId) ===
-              String(currentUserId);
+              String(senderId) === String(currentUserId);
+
+            const senderAvatar =
+  msg.sender?.avatar ||
+  (isOwnMessage
+    ? localStorage.getItem("avatar")
+    : null);
+
+const avatarFiles = {
+  "cool-cat": "Heartbroken.png",
+  "sleepy-frog": "Chill.png",
+  "sly-fox": "Lovebug.png",
+  "panda-pal": "Mr. Cool.png",
+  "tiny-ghost": "Sunny.png",
+  "magic-mushroom": "Big Grin.png",
+  "robot-buddy": "Brainy.png",
+  strawberry: "Starstruck.png",
+  penguin: "Smarty.png",
+  raccoon: "Masked.png",
+  saturn: "Happy Soul.png",
+  cloud: "Sad Ninja.png",
+  avocado: "Grumpy.png",
+  dumpling: "Sweetheart.png",
+  "little-monster": "Sad Star.png",
+  sunflower: "Sleepyhead.png",
+  cactus: "Blue Boss.png",
+  rocket: "Dreamy.png",
+  alien: "Shy Guy.png",
+  wizard: "Winkster.png",
+  matcha: "Sleepy Soul.png",
+  dragon: "Teary Eyes.png",
+  "game-controller": "Moody.png",
+  "pixel-heart": "Worried.png",
+};
+
+const avatarFile = avatarFiles[senderAvatar];
+
+            const senderInitial =
+              msg.sender?.name?.charAt(0)?.toUpperCase() || "?";
 
             return (
               <div
                 key={msg._id}
                 className={`chat-message ${
-                  isOwnMessage
-                    ? "own-message"
-                    : ""
+                  isOwnMessage ? "own-message" : ""
                 }`}
               >
 
                 {/* AVATAR */}
 
-                <div
-                  className="chat-avatar"
-                  style={{
-                    backgroundColor:
-                      getMemberColor(
-                        senderId
-                      ),
-                  }}
-                >
-                  {msg.sender?.name
-                    ?.charAt(0)
-                    ?.toUpperCase() ||
-                    "?"}
-                </div>
+                {/* AVATAR */}
+
+<div
+  className="chat-avatar"
+  style={{
+    backgroundColor: getMemberColor(senderId),
+    position: "relative",
+    overflow: "hidden",
+  }}
+>
+  {avatarFile ? (
+    <img
+      src={`/avatars/${encodeURIComponent(avatarFile)}`}
+      alt={`${msg.sender?.name || "User"} avatar`}
+      onError={(e) => {
+        console.error("Avatar image not found:", e.currentTarget.src);
+        e.currentTarget.style.display = "none";
+      }}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        borderRadius: "inherit",
+      }}
+    />
+  ) : (
+    <span>{senderInitial}</span>
+  )}
+</div>
 
                 <div className="chat-message-body">
 
                   {/* NAME + TIME */}
 
                   <div className="chat-message-top">
-
                     <span className="chat-sender-name">
-                      {msg.sender?.name ||
-                        "Unknown user"}
+                      {msg.sender?.name || "Unknown user"}
                     </span>
 
                     <span className="chat-message-time">
-                      {formatDate(
-                        msg.createdAt
-                      )}
+                      {formatDate(msg.createdAt)}
                     </span>
-
                   </div>
 
                   {/* EDIT MODE */}
 
-                  {editingMessage?._id ===
-                  msg._id ? (
+                  {editingMessage?._id === msg._id ? (
 
                     <div className="chat-edit-box">
-
                       <textarea
                         value={editText}
                         onChange={(e) =>
-                          setEditText(
-                            e.target.value
-                          )
+                          setEditText(e.target.value)
                         }
                         onKeyDown={(e) => {
                           if (
-                            e.key ===
-                              "Enter" &&
+                            e.key === "Enter" &&
                             !e.shiftKey
                           ) {
                             e.preventDefault();
                             saveEdit();
                           }
 
-                          if (
-                            e.key ===
-                              "Escape"
-                          ) {
+                          if (e.key === "Escape") {
                             cancelEditing();
                           }
                         }}
@@ -549,12 +503,9 @@ const ProjectChat = ({
                       />
 
                       <div className="chat-edit-actions">
-
                         <button
                           type="button"
-                          onClick={
-                            cancelEditing
-                          }
+                          onClick={cancelEditing}
                           className="chat-cancel-edit"
                         >
                           Cancel
@@ -562,22 +513,17 @@ const ProjectChat = ({
 
                         <button
                           type="button"
-                          onClick={
-                            saveEdit
-                          }
+                          onClick={saveEdit}
                           className="chat-save-edit"
                         >
                           Save
                         </button>
-
                       </div>
-
                     </div>
 
                   ) : (
 
                     <div className="chat-message-row">
-
                       <p className="chat-message-text">
                         {msg.message}
 
@@ -593,14 +539,9 @@ const ProjectChat = ({
 
                       {isOwnMessage && (
                         <div className="chat-message-actions">
-
                           <button
                             type="button"
-                            onClick={() =>
-                              startEditing(
-                                msg
-                              )
-                            }
+                            onClick={() => startEditing(msg)}
                             title="Edit message"
                           >
                             ✏️
@@ -608,50 +549,32 @@ const ProjectChat = ({
 
                           <button
                             type="button"
-                            onClick={() =>
-                              deleteMessage(
-                                msg._id
-                              )
-                            }
+                            onClick={() => deleteMessage(msg._id)}
                             title="Delete message"
                           >
                             🗑️
                           </button>
-
                         </div>
                       )}
-
                     </div>
-
                   )}
 
                 </div>
-
               </div>
             );
           })
-
         )}
 
-        <div
-          ref={messagesEndRef}
-        />
+        <div ref={messagesEndRef} />
 
       </div>
 
-      {/* =================================
-          INPUT
-      ================================= */}
+      {/* INPUT */}
 
       <div className="chat-input-area">
-
         <textarea
           value={message}
-          onChange={(e) =>
-            setMessage(
-              e.target.value
-            )
-          }
+          onChange={(e) => setMessage(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type a message..."
           rows="1"
@@ -661,22 +584,15 @@ const ProjectChat = ({
         <button
           type="button"
           onClick={sendMessage}
-          disabled={
-            !message.trim() ||
-            sending
-          }
+          disabled={!message.trim() || sending}
           className="chat-send-button"
         >
-          {sending
-            ? "Sending..."
-            : "Send"}
+          {sending ? "Sending..." : "Send"}
         </button>
-
       </div>
 
       <div className="chat-input-hint">
-        Press Enter to send • Shift +
-        Enter for a new line
+        Press Enter to send • Shift + Enter for a new line
       </div>
 
     </div>

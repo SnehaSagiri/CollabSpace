@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import "./TaskBoard.css";
 
 const API_URL = "http://localhost:5000/api/projects";
@@ -60,7 +60,13 @@ const TaskBoard = ({
   // FETCH TASKS
   // =================================
 
-  const fetchTasks = async () => {
+
+
+  // =================================
+  // FETCH TASKS
+  // =================================
+
+  const fetchTasks = useCallback(async () => {
     try {
       setLoading(true);
 
@@ -77,27 +83,24 @@ const TaskBoard = ({
 
       if (!response.ok) {
         throw new Error(
-          data.message ||
-            "Failed to fetch tasks"
+          data.message || "Failed to fetch tasks"
         );
       }
 
       setTasks(data);
     } catch (err) {
-      console.error(
-        "Error fetching tasks:",
-        err
-      );
+      console.error("Error fetching tasks:", err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [projectId, token]);
 
   useEffect(() => {
     if (projectId && token) {
       fetchTasks();
     }
-  }, [projectId, token]);
+  }, [projectId, token, fetchTasks]);
+
 
   // =================================
   // RESET FORM

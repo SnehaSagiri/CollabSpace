@@ -1,13 +1,26 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  Upload,
+  Search,
+  FileImage,
+  FileCode2,
+  FileArchive,
+  FileSpreadsheet,
+  FileText,
+  File,
+  FileType,
+  Eye,
+  Download,
+  Trash2,
+  X,
+} from "lucide-react";
+
 import "./FileUploads.css";
 
 const API_URL = "http://localhost:5000/api/projects";
 
-const FileUploads = ({
-  projectId,
-  token,
-  onOpenFile,
-}) => {
+const FileUploads = ({ projectId, token, onOpenFile }) => {
   const [files, setFiles] = useState([]);
   const [search, setSearch] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -21,7 +34,7 @@ const FileUploads = ({
   // FETCH FILES
   // =====================================================
 
-  const fetchFiles = async () => {
+  const fetchFiles = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -38,9 +51,7 @@ const FileUploads = ({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to fetch files"
-        );
+        throw new Error(data.message || "Failed to fetch files");
       }
 
       setFiles(data);
@@ -50,13 +61,13 @@ const FileUploads = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, [projectId, token]);
 
   useEffect(() => {
     if (projectId && token) {
       fetchFiles();
     }
-  }, [projectId, token]);
+  }, [projectId, token, fetchFiles]);
 
   // =====================================================
   // UPLOAD
@@ -65,9 +76,7 @@ const FileUploads = ({
   const handleUpload = async (event) => {
     const selectedFiles = Array.from(event.target.files);
 
-    if (!selectedFiles.length) {
-      return;
-    }
+    if (!selectedFiles.length) return;
 
     try {
       setUploading(true);
@@ -79,16 +88,11 @@ const FileUploads = ({
         formData.append("files", file);
       });
 
-      // Preserve folder paths when a folder is selected.
       const paths = selectedFiles.map(
-        (file) =>
-          file.webkitRelativePath || file.name
+        (file) => file.webkitRelativePath || file.name
       );
 
-      formData.append(
-        "paths",
-        JSON.stringify(paths)
-      );
+      formData.append("paths", JSON.stringify(paths));
 
       const response = await fetch(
         `${API_URL}/${projectId}/upload`,
@@ -104,9 +108,7 @@ const FileUploads = ({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Upload failed"
-        );
+        throw new Error(data.message || "Upload failed");
       }
 
       await fetchFiles();
@@ -147,15 +149,11 @@ const FileUploads = ({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to delete file"
-        );
+        throw new Error(data.message || "Failed to delete file");
       }
 
       setFiles((previousFiles) =>
-        previousFiles.filter(
-          (file) => file._id !== fileId
-        )
+        previousFiles.filter((file) => file._id !== fileId)
       );
     } catch (err) {
       console.error("Delete error:", err);
@@ -182,27 +180,18 @@ const FileUploads = ({
 
       if (!response.ok) {
         const data = await response.json();
-
-        throw new Error(
-          data.message || "Download failed"
-        );
+        throw new Error(data.message || "Download failed");
       }
 
       const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
 
-      const url =
-        window.URL.createObjectURL(blob);
-
-      const link =
-        document.createElement("a");
-
+      const link = document.createElement("a");
       link.href = url;
       link.download = file.fileName;
 
       document.body.appendChild(link);
-
       link.click();
-
       link.remove();
 
       window.URL.revokeObjectURL(url);
@@ -231,16 +220,15 @@ const FileUploads = ({
 
       if (!response.ok) {
         const data = await response.json();
-
-        throw new Error(
-          data.message || "Preview failed"
-        );
+        throw new Error(data.message || "Preview failed");
       }
 
       const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
 
-      const url =
-        window.URL.createObjectURL(blob);
+      if (previewUrl) {
+        window.URL.revokeObjectURL(previewUrl);
+      }
 
       setPreviewFile(file);
       setPreviewUrl(url);
@@ -279,69 +267,46 @@ const FileUploads = ({
   };
 
   // =====================================================
-  // FILE ICON
+  // FILE ICONS
   // =====================================================
 
   const getFileIcon = (file) => {
-    const extension =
-      file.fileName
-        ?.split(".")
-        .pop()
-        ?.toLowerCase();
+    const extension = file.fileName
+      ?.split(".")
+      .pop()
+      ?.toLowerCase();
 
     if (
-      [
-        "png",
-        "jpg",
-        "jpeg",
-        "gif",
-        "webp",
-        "svg",
-      ].includes(extension)
+      ["png", "jpg", "jpeg", "gif", "webp", "svg"].includes(extension)
     ) {
-      return "🖼️";
+      return <FileImage />;
     }
 
     if (extension === "pdf") {
-      return "📕";
+      return <FileType />;
     }
 
     if (
-      [
-        "js",
-        "jsx",
-        "ts",
-        "tsx",
-        "py",
-        "java",
-        "c",
-        "cpp",
-        "h",
-        "hpp",
-      ].includes(extension)
+      ["js", "jsx", "ts", "tsx", "py", "java", "c", "cpp", "h", "hpp"].includes(
+        extension
+      )
     ) {
-      return "💻";
+      return <FileCode2 />;
     }
 
-    if (
-      ["zip", "rar", "7z"].includes(extension)
-    ) {
-      return "🗜️";
+    if (["zip", "rar", "7z"].includes(extension)) {
+      return <FileArchive />;
     }
 
-    if (
-      ["doc", "docx"].includes(extension)
-    ) {
-      return "📘";
+    if (["doc", "docx"].includes(extension)) {
+      return <FileText />;
     }
 
-    if (
-      ["xls", "xlsx", "csv"].includes(extension)
-    ) {
-      return "📊";
+    if (["xls", "xlsx", "csv"].includes(extension)) {
+      return <FileSpreadsheet />;
     }
 
-    return "📄";
+    return <File />;
   };
 
   // =====================================================
@@ -349,27 +314,17 @@ const FileUploads = ({
   // =====================================================
 
   const formatSize = (bytes) => {
-    if (!bytes) {
-      return "0 B";
-    }
+    if (!bytes) return "0 B";
 
-    const units = [
-      "B",
-      "KB",
-      "MB",
-      "GB",
-    ];
+    const units = ["B", "KB", "MB", "GB"];
 
     const index = Math.floor(
       Math.log(bytes) / Math.log(1024)
     );
 
     return `${(
-      bytes /
-      Math.pow(1024, index)
-    ).toFixed(index === 0 ? 0 : 1)} ${
-      units[index]
-    }`;
+      bytes / Math.pow(1024, index)
+    ).toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
   };
 
   // =====================================================
@@ -380,12 +335,8 @@ const FileUploads = ({
     const searchText = search.toLowerCase();
 
     return (
-      file.fileName
-        ?.toLowerCase()
-        .includes(searchText) ||
-      file.path
-        ?.toLowerCase()
-        .includes(searchText)
+      file.fileName?.toLowerCase().includes(searchText) ||
+      file.path?.toLowerCase().includes(searchText)
     );
   });
 
@@ -398,7 +349,6 @@ const FileUploads = ({
 
       {/* HEADER */}
       <div className="collab-file-uploads__header">
-
         <div>
           <h2 className="collab-file-uploads__title">
             Project Files
@@ -410,9 +360,9 @@ const FileUploads = ({
         </div>
 
         <label className="collab-file-uploads__upload-label">
-          {uploading
-            ? "Uploading..."
-            : "⬆ Upload Files"}
+          <Upload size={17} strokeWidth={2} />
+
+          {uploading ? "Uploading..." : "Upload Files"}
 
           <input
             type="file"
@@ -422,7 +372,6 @@ const FileUploads = ({
             hidden
           />
         </label>
-
       </div>
 
       {/* ERROR */}
@@ -434,14 +383,17 @@ const FileUploads = ({
 
       {/* SEARCH */}
       <div className="collab-file-uploads__search">
+        <Search
+          size={18}
+          className="collab-file-uploads__search-icon"
+        />
+
         <input
           className="collab-file-uploads__search-input"
           type="text"
           placeholder="Search files..."
           value={search}
-          onChange={(event) =>
-            setSearch(event.target.value)
-          }
+          onChange={(event) => setSearch(event.target.value)}
         />
       </div>
 
@@ -458,7 +410,6 @@ const FileUploads = ({
         </div>
       ) : (
         <div className="collab-file-uploads__list">
-
           {filteredFiles.map((file) => (
             <div
               key={file._id}
@@ -492,7 +443,6 @@ const FileUploads = ({
                   </small>
 
                 </div>
-
               </div>
 
               {/* ACTIONS */}
@@ -501,10 +451,9 @@ const FileUploads = ({
                 {!file.isBinary && (
                   <button
                     className="collab-file-uploads__action"
-                    onClick={() =>
-                      handleOpenFile(file)
-                    }
+                    onClick={() => handleOpenFile(file)}
                   >
+                    <Eye size={15} />
                     Open
                   </button>
                 )}
@@ -512,37 +461,32 @@ const FileUploads = ({
                 {file.isBinary && (
                   <button
                     className="collab-file-uploads__action"
-                    onClick={() =>
-                      handlePreview(file)
-                    }
+                    onClick={() => handlePreview(file)}
                   >
+                    <Eye size={15} />
                     Preview
                   </button>
                 )}
 
                 <button
                   className="collab-file-uploads__action"
-                  onClick={() =>
-                    handleDownload(file)
-                  }
+                  onClick={() => handleDownload(file)}
                 >
+                  <Download size={15} />
                   Download
                 </button>
 
                 <button
                   className="collab-file-uploads__action collab-file-uploads__action--delete"
-                  onClick={() =>
-                    handleDelete(file._id)
-                  }
+                  onClick={() => handleDelete(file._id)}
                 >
+                  <Trash2 size={15} />
                   Delete
                 </button>
 
               </div>
-
             </div>
           ))}
-
         </div>
       )}
 
@@ -552,12 +496,9 @@ const FileUploads = ({
           className="collab-file-uploads__overlay"
           onClick={closePreview}
         >
-
           <div
             className="collab-file-uploads__modal"
-            onClick={(event) =>
-              event.stopPropagation()
-            }
+            onClick={(event) => event.stopPropagation()}
           >
 
             <div className="collab-file-uploads__preview-header">
@@ -569,22 +510,20 @@ const FileUploads = ({
               <button
                 className="collab-file-uploads__close"
                 onClick={closePreview}
+                aria-label="Close preview"
               >
-                ✕
+                <X size={20} />
               </button>
 
             </div>
 
-            {previewFile.mimeType?.startsWith(
-              "image/"
-            ) ? (
+            {previewFile.mimeType?.startsWith("image/") ? (
               <img
                 src={previewUrl}
                 alt={previewFile.fileName}
                 className="collab-file-uploads__image"
               />
-            ) : previewFile.mimeType ===
-              "application/pdf" ? (
+            ) : previewFile.mimeType === "application/pdf" ? (
               <iframe
                 src={previewUrl}
                 title={previewFile.fileName}
@@ -592,13 +531,11 @@ const FileUploads = ({
               />
             ) : (
               <div className="collab-file-uploads__unsupported">
-                Preview is not available for this
-                file type.
+                Preview is not available for this file type.
               </div>
             )}
 
           </div>
-
         </div>
       )}
 

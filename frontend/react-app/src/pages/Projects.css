@@ -535,3 +535,35 @@
     flex-direction: column;
   }
 }
+
+
+/* ADD MEMBER SECTION */
+
+.add-member-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 15px;
+  box-sizing: border-box;
+}
+
+.add-member-section input,
+.add-member-section select,
+.add-member-section button {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.add-member-section input,
+.add-member-section select {
+  height: 48px;
+  padding: 10px 12px;
+}
+
+.add-member-section button {
+  min-height: 46px;
+  padding: 10px 14px;
+}

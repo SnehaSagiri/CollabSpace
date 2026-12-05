@@ -6,11 +6,13 @@ const Projects = ({ token, userId }) => {
   const navigate = useNavigate();
 
   const [projects, setProjects] = useState([]);
-  const [users, setUsers] = useState([]);
   const [usersMap, setUsersMap] = useState({});
+
+const [searchUsername, setSearchUsername] = useState({});
+const [searchResults, setSearchResults] = useState({});
+const [selectedMembers, setSelectedMembers] = useState({});
   const [loading, setLoading] = useState(true);
   const [joinCode, setJoinCode] = useState("");
-  const [selectedMembers, setSelectedMembers] = useState({});
 
   // ---------------- FETCH PROJECTS ----------------
 
@@ -99,39 +101,10 @@ const Projects = ({ token, userId }) => {
 
   // ---------------- FETCH ALL USERS ----------------
 
-  const fetchUsers = useCallback(async () => {
-    if (!token) return;
-
-    try {
-      const res = await fetch(
-        "http://localhost:5000/api/projects/all",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error("Failed to fetch users");
-      }
-
-      const data = await res.json();
-
-      setUsers(
-        data.filter(
-          (user) => String(user._id) !== String(userId)
-        )
-      );
-    } catch (err) {
-      console.error("Error fetching users:", err);
-    }
-  }, [token, userId]);
 
   useEffect(() => {
-    fetchProjects();
-    fetchUsers();
-  }, [fetchProjects, fetchUsers]);
+  fetchProjects();
+}, [fetchProjects]);
 
   // ---------------- CREATE PROJECT ----------------
 
@@ -218,6 +191,62 @@ const Projects = ({ token, userId }) => {
     }
   };
 
+
+  // ---------------- SEARCH USERS BY USERNAME ----------------
+
+  const handleSearchUsers = async (projectId) => {
+    const username = (searchUsername[projectId] || "")
+      .trim()
+      .toLowerCase();
+
+    if (!username) {
+      alert("Enter a username to search");
+      return;
+    }
+
+    if (username.length < 3) {
+      alert("Enter at least 3 characters");
+      return;
+    }
+
+    try {
+      const res = await fetch(
+        `http://localhost:5000/api/projects/${projectId}/users/search?username=${encodeURIComponent(username)}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "User search failed");
+      }
+
+      setSearchResults((previous) => ({
+        ...previous,
+        [projectId]: data,
+      }));
+
+      setSelectedMembers((previous) => ({
+        ...previous,
+        [projectId]: "",
+      }));
+
+      if (data.length === 0) {
+        alert("No matching users found");
+      }
+
+    } catch (err) {
+      console.error("Username search error:", err);
+      alert(err.message || "Unable to search users");
+    }
+  };
+
+
+
   // ---------------- ADD MEMBER ----------------
 
   const handleAddMember = async (
@@ -252,9 +281,13 @@ const Projects = ({ token, userId }) => {
         );
       }
 
-      alert(
-        `Member "${usersMap[String(memberId)] || "User"}" added successfully!`
-      );
+      const selectedUser = (searchResults[projectId] || []).find(
+  (user) => String(user._id) === String(memberId)
+);
+
+alert(
+  `Member "${selectedUser?.name || "User"}" added successfully!`
+);
 
       setSelectedMembers((previous) => ({
         ...previous,
@@ -379,7 +412,7 @@ const Projects = ({ token, userId }) => {
 
         <div className="logo-section">
           <img
-            src="/images/CollabSpace logoo.png"
+            src="/images/collabspace-logo.png"
             alt="CollabSpace Logo"
           />
         </div>
@@ -396,33 +429,24 @@ const Projects = ({ token, userId }) => {
             Projects
           </button>
 
-          <button>
-            About
-          </button>
-
-          <button>
-            Contact
-          </button>
-
         </div>
 
         <div className="user-section">
 
-          <span>Welcome</span>
 
-          <button
-            className="logout-btn"
-            onClick={() => {
-              localStorage.removeItem("token");
-              localStorage.removeItem("userId");
-              navigate("/");
-            }}
-          >
-            Logout
-          </button>
+  <button
+    className="logout-btn"
+    onClick={() => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+      localStorage.removeItem("avatar");
+      navigate("/");
+    }}
+  >
+    Logout
+  </button>
 
-        </div>
-
+</div>
       </nav>
 
       {/* MAIN CONTENT */}
@@ -515,15 +539,7 @@ const Projects = ({ token, userId }) => {
                   String(project.owner) ===
                   String(userId);
 
-                const availableUsers =
-                  users.filter(
-                    (user) =>
-                      !project.members.some(
-                        (member) =>
-                          String(member) ===
-                          String(user._id)
-                      )
-                  );
+
 
                 return (
 
@@ -635,56 +651,79 @@ const Projects = ({ token, userId }) => {
 
                     {/* ADD MEMBER */}
 
-                    {isOwner && (
-                      <div className="add-member-section">
 
-                        <select
-                          value={
-                            selectedMembers[
-                              project._id
-                            ] || ""
-                          }
-                          onChange={(e) =>
-                            setSelectedMembers(
-                              (previous) => ({
-                                ...previous,
-                                [project._id]:
-                                  e.target.value,
-                              })
-                            )
-                          }
-                        >
-                          <option value="">
-                            Select user to add
-                          </option>
+{isOwner && (
+  <div className="add-member-section">
 
-                          {availableUsers.map(
-                            (user) => (
-                              <option
-                                key={user._id}
-                                value={user._id}
-                              >
-                                {user.name}
-                              </option>
-                            )
-                          )}
-                        </select>
+    <input
+      type="text"
+      placeholder="Enter username (e.g. sneha123)"
+      value={searchUsername[project._id] || ""}
+      onChange={(e) => {
+        const value = e.target.value
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "");
 
-                        <button
-                          onClick={() =>
-                            handleAddMember(
-                              project._id,
-                              selectedMembers[
-                                project._id
-                              ]
-                            )
-                          }
-                        >
-                          Add Member
-                        </button>
+        setSearchUsername((previous) => ({
+          ...previous,
+          [project._id]: value,
+        }));
 
-                      </div>
-                    )}
+        setSearchResults((previous) => ({
+          ...previous,
+          [project._id]: [],
+        }));
+
+        setSelectedMembers((previous) => ({
+          ...previous,
+          [project._id]: "",
+        }));
+      }}
+      minLength={3}
+      maxLength={20}
+    />
+
+    <button
+      onClick={() => handleSearchUsers(project._id)}
+    >
+      Search
+    </button>
+
+    {searchResults[project._id]?.length > 0 && (
+      <select
+        value={selectedMembers[project._id] || ""}
+        onChange={(e) =>
+          setSelectedMembers((previous) => ({
+            ...previous,
+            [project._id]: e.target.value,
+          }))
+        }
+      >
+        <option value="">Select a user</option>
+
+        {searchResults[project._id].map((user) => (
+          <option key={user._id} value={user._id}>
+            {user.name} (@{user.username})
+          </option>
+        ))}
+      </select>
+    )}
+
+    <button
+      disabled={!selectedMembers[project._id]}
+      onClick={() =>
+        handleAddMember(
+          project._id,
+          selectedMembers[project._id]
+        )
+      }
+    >
+      Add Member
+    </button>
+
+  </div>
+)}
+
 
                   </div>
 

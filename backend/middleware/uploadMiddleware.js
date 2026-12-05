@@ -1,8 +1,10 @@
+
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
+const mongoose = require("mongoose");
 
-const uploadRoot = path.join(
+const uploadRoot = path.resolve(
   __dirname,
   "..",
   "uploads",
@@ -10,93 +12,83 @@ const uploadRoot = path.join(
 );
 
 if (!fs.existsSync(uploadRoot)) {
-  fs.mkdirSync(uploadRoot, {
-    recursive: true,
-  });
+  fs.mkdirSync(uploadRoot, { recursive: true });
 }
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    const projectId = req.params.projectId;
+    try {
+      const projectId = req.params.projectId;
 
-    const projectFolder = path.join(
-      uploadRoot,
-      projectId
-    );
+      // Validate MongoDB project ID before creating a folder.
+      if (!mongoose.Types.ObjectId.isValid(projectId)) {
+        return cb(new Error("Invalid project ID"));
+      }
 
-    fs.mkdirSync(projectFolder, {
-      recursive: true,
-    });
+      const projectFolder = path.resolve(uploadRoot, projectId);
 
-    cb(null, projectFolder);
+      // Ensure the destination stays inside the upload root.
+      if (!projectFolder.startsWith(uploadRoot + path.sep)) {
+        return cb(new Error("Invalid upload destination"));
+      }
+
+      fs.mkdirSync(projectFolder, { recursive: true });
+
+      cb(null, projectFolder);
+    } catch (error) {
+      cb(error);
+    }
   },
 
   filename: (req, file, cb) => {
-    const extension = path.extname(
-      file.originalname
-    );
+    const extension = path.extname(file.originalname).toLowerCase();
 
     const uniqueName =
-      `${Date.now()}-${Math.round(Math.random() * 1e9)}` +
-      extension;
+      `${Date.now()}-${Math.round(Math.random() * 1e9)}${extension}`;
 
     cb(null, uniqueName);
   },
 });
 
+const allowedMimeTypes = [
+  "image/jpeg",
+  "image/png",
+  "image/gif",
+  "image/webp",
+  "image/svg+xml",
+  "application/pdf",
+  "text/plain",
+  "text/csv",
+  "application/json",
+  "application/zip",
+  "application/x-zip-compressed",
+  "text/javascript",
+  "application/javascript",
+  "text/css",
+  "text/html",
+  "application/octet-stream",
+];
+
+const allowedExtensions =
+  /\.(jpg|jpeg|png|gif|webp|svg|pdf|zip|js|jsx|ts|tsx|css|html|json|py|java|c|cpp|h|hpp|md|txt|csv|xml|yml|yaml|sql)$/i;
+
 const upload = multer({
   storage,
 
   limits: {
-    fileSize: 25 * 1024 * 1024,
+    fileSize: 50 * 1024 * 1024,
+    files: 20,
   },
 
   fileFilter: (req, file, cb) => {
-    const allowedMimeTypes = [
-      // Images
-      "image/jpeg",
-      "image/png",
-      "image/gif",
-      "image/webp",
-      "image/svg+xml",
+    const hasAllowedMimeType = allowedMimeTypes.includes(file.mimetype);
+    const hasAllowedExtension = allowedExtensions.test(file.originalname);
 
-      // Documents
-      "application/pdf",
-      "text/plain",
-      "text/csv",
-
-      // JSON
-      "application/json",
-
-      // ZIP
-      "application/zip",
-      "application/x-zip-compressed",
-
-      // Common code
-      "text/javascript",
-      "application/javascript",
-      "text/css",
-      "text/html",
-
-      // Generic binary files
-      "application/octet-stream",
-    ];
-
-    const allowedExtensions =
-      /\.(js|jsx|ts|tsx|css|html|json|py|java|c|cpp|h|hpp|md|txt|csv|xml|yml|yaml|sql)$/i;
-
-    if (
-      allowedMimeTypes.includes(file.mimetype) ||
-      allowedExtensions.test(file.originalname)
-    ) {
-      cb(null, true);
-    } else {
-      cb(
-        new Error(
-          "This file type is not supported."
-        )
-      );
+    if (hasAllowedMimeType || hasAllowedExtension) {
+      return cb(null, true);
     }
+
+    cb(new Error("This file type is not supported."));
   },
 });
 

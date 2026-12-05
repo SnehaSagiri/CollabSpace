@@ -1,5 +1,22 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import {
+  ArrowLeft,
+  Check,
+  RotateCcw,
+  Download,
+  CircleCheck,
+  CircleDot,
+  UserRound,
+  Code2,
+  ListTodo,
+  MessageCircle,
+  FolderUp,
+  Activity,
+  ShieldCheck,
+  UserMinus,
+} from "lucide-react";
 import "./ProjectDetailPage.css";
 
 import TaskBoard from "../components/TaskBoard";
@@ -28,10 +45,7 @@ const ProjectDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // ================================
   // FETCH PROJECT
-  // ================================
-
   useEffect(() => {
     const fetchProject = async () => {
       try {
@@ -47,9 +61,7 @@ const ProjectDetailPage = () => {
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(
-            data.message || "Failed to fetch projects"
-          );
+          throw new Error(data.message || "Failed to fetch projects");
         }
 
         const currentProject = data.find(
@@ -62,38 +74,25 @@ const ProjectDetailPage = () => {
 
         setProject(currentProject);
 
-        // ================================
         // FETCH TEAM MEMBERS
-        // ================================
+        const usersResponse = await fetch(`${API_URL}/users`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            userIds: currentProject.members,
+          }),
+        });
 
-        const usersResponse = await fetch(
-          `${API_URL}/users`,
-          {
-            method: "POST",
-
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-
-            body: JSON.stringify({
-              userIds: currentProject.members,
-            }),
-          }
-        );
-
-        const usersData =
-          await usersResponse.json();
+        const usersData = await usersResponse.json();
 
         if (usersResponse.ok) {
           setTeamMembers(usersData);
         }
       } catch (err) {
-        console.error(
-          "Error loading project:",
-          err
-        );
-
+        console.error("Error loading project:", err);
         setError(err.message);
       } finally {
         setLoading(false);
@@ -105,18 +104,12 @@ const ProjectDetailPage = () => {
     }
   }, [id, token]);
 
-  // ================================
   // FILE SAVED
-  // ================================
-
   const handleFileSaved = (updatedFile) => {
     setSelectedFile(updatedFile);
   };
 
-  // ================================
   // COMPLETE PROJECT
-  // ================================
-
   const handleCompleteProject = async () => {
     const confirmed = window.confirm(
       "Are you sure you want to mark this project as completed?"
@@ -125,24 +118,17 @@ const ProjectDetailPage = () => {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(
-        `${API_URL}/${id}/complete`,
-        {
-          method: "PUT",
-
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${API_URL}/${id}/complete`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message ||
-            "Failed to complete project"
-        );
+        throw new Error(data.message || "Failed to complete project");
       }
 
       setProject((prevProject) => ({
@@ -150,23 +136,14 @@ const ProjectDetailPage = () => {
         status: "completed",
       }));
 
-      alert(
-        "Project marked as completed successfully."
-      );
+      alert("Project marked as completed successfully.");
     } catch (err) {
-      console.error(
-        "Error completing project:",
-        err
-      );
-
+      console.error("Error completing project:", err);
       alert(err.message);
     }
   };
 
-  // ================================
   // REOPEN PROJECT
-  // ================================
-
   const handleReopenProject = async () => {
     const confirmed = window.confirm(
       "Are you sure you want to move this project back to in-progress?"
@@ -175,24 +152,17 @@ const ProjectDetailPage = () => {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(
-        `${API_URL}/${id}/reopen`,
-        {
-          method: "PUT",
-
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${API_URL}/${id}/reopen`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message ||
-            "Failed to reopen project"
-        );
+        throw new Error(data.message || "Failed to reopen project");
       }
 
       setProject((prevProject) => ({
@@ -200,98 +170,54 @@ const ProjectDetailPage = () => {
         status: "in-progress",
       }));
 
-      alert(
-        "Project moved back to in-progress."
-      );
+      alert("Project moved back to in-progress.");
     } catch (err) {
-      console.error(
-        "Error reopening project:",
-        err
-      );
-
+      console.error("Error reopening project:", err);
       alert(err.message);
     }
   };
 
-  // ================================
   // DOWNLOAD PROJECT
-  // ================================
-
   const handleDownloadProject = async () => {
     try {
-      const response = await fetch(
-        `${API_URL}/${id}/download`,
-        {
-          method: "GET",
-
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${API_URL}/${id}/download`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       if (!response.ok) {
-        const data =
-          await response.json();
-
-        throw new Error(
-          data.message ||
-            "Failed to download project"
-        );
+        const data = await response.json();
+        throw new Error(data.message || "Failed to download project");
       }
 
-      const blob =
-        await response.blob();
+      const blob = await response.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
 
-      const downloadUrl =
-        window.URL.createObjectURL(
-          blob
-        );
-
-      const link =
-        document.createElement("a");
-
+      const link = document.createElement("a");
       link.href = downloadUrl;
 
       link.download = `${
         project.name
-          .replace(
-            /[^a-z0-9-_ ]/gi,
-            ""
-          )
+          .replace(/[^a-z0-9-_ ]/gi, "")
           .trim()
-          .replace(
-            /\s+/g,
-            "_"
-          ) || "project"
+          .replace(/\s+/g, "_") || "project"
       }.zip`;
 
       document.body.appendChild(link);
-
       link.click();
-
       link.remove();
 
-      window.URL.revokeObjectURL(
-        downloadUrl
-      );
+      window.URL.revokeObjectURL(downloadUrl);
     } catch (err) {
-      console.error(
-        "Error downloading project:",
-        err
-      );
-
+      console.error("Error downloading project:", err);
       alert(err.message);
     }
   };
 
-  // ================================
   // REMOVE MEMBER
-  // ================================
-
-  const handleRemoveMember = async (
-    memberId
-  ) => {
+  const handleRemoveMember = async (memberId) => {
     const confirmed = window.confirm(
       "Are you sure you want to remove this member?"
     );
@@ -303,44 +229,28 @@ const ProjectDetailPage = () => {
         `${API_URL}/${id}/members/${memberId}`,
         {
           method: "DELETE",
-
           headers: {
             Authorization: `Bearer ${token}`,
           },
         }
       );
 
-      const data =
-        await response.json();
+      const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message ||
-            "Failed to remove member"
-        );
+        throw new Error(data.message || "Failed to remove member");
       }
 
-      setTeamMembers(
-        (prevMembers) =>
-          prevMembers.filter(
-            (member) =>
-              member._id !== memberId
-          )
+      setTeamMembers((prevMembers) =>
+        prevMembers.filter((member) => member._id !== memberId)
       );
     } catch (err) {
-      console.error(
-        "Error removing member:",
-        err
-      );
-
+      console.error("Error removing member:", err);
       alert(err.message);
     }
   };
 
-  // ================================
   // LOADING
-  // ================================
-
   if (loading) {
     return (
       <div className="project-loading">
@@ -349,24 +259,14 @@ const ProjectDetailPage = () => {
     );
   }
 
-  // ================================
   // ERROR
-  // ================================
-
   if (error) {
     return (
       <div className="project-error">
-        <h2>
-          Unable to load project
-        </h2>
-
+        <h2>Unable to load project</h2>
         <p>{error}</p>
 
-        <button
-          onClick={() =>
-            navigate("/projects")
-          }
-        >
+        <button onClick={() => navigate("/projects")}>
           Back to Projects
         </button>
       </div>
@@ -377,392 +277,269 @@ const ProjectDetailPage = () => {
     return null;
   }
 
-  // ================================
   // MAIN PAGE
-  // ================================
-
   return (
     <div className="project-page">
 
-      {/* =================================
-          PROJECT HEADER
-      ================================= */}
+      {/* BACKGROUND VIDEO */}
+      <video
+        className="project-background-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+      >
+        <source
+          src="/images/about bg.mp4"
+          type="video/mp4"
+        />
+      </video>
 
-      <div className="project-header">
+      {/* VIDEO OVERLAY */}
+      <div className="project-video-overlay"></div>
 
-        <div>
+      {/* ALL PROJECT CONTENT */}
+      <div className="project-page-content">
 
-          <button
-            className="back-button"
-            onClick={() =>
-              navigate("/projects")
-            }
-          >
-            ← Projects
-          </button>
+        {/* PROJECT HEADER */}
+        <div className="project-header">
+          <div>
+            <button
+  className="back-button"
+  onClick={() => navigate("/projects")}
+>
+  <ArrowLeft size={17} />
+  Projects
+</button>
 
-          <h1>{project.name}</h1>
+            <h1>{project.name}</h1>
 
-          <p>
-            {project.description ||
-              "No description"}
-          </p>
+            <p>
+              {project.description || "No description"}
+            </p>
 
-          {/* =================================
-              PROJECT STATUS / DOWNLOAD
-          ================================= */}
+{/* PROJECT STATUS / DOWNLOAD */}
+<div className="project-completion-section">
+  <div className="project-status">
+    <strong>Status:</strong>{" "}
 
-          <div className="project-completion-section">
+    {project.status === "completed" ? (
+      <span className="status-completed">
+        <CircleCheck size={16} />
+        Completed
+      </span>
+    ) : (
+      <span className="status-in-progress">
+        <CircleDot size={16} />
+        In Progress
+      </span>
+    )}
+  </div>
 
-            <div className="project-status">
+  {/* HOST ONLY: MARK COMPLETED */}
+  {currentUserId === project.owner &&
+    project.status !== "completed" && (
+      <button
+        className="complete-project-button"
+        onClick={handleCompleteProject}
+      >
+        <Check size={16} />
+        Mark as Completed
+      </button>
+    )}
 
-              <strong>
-                Status:
-              </strong>{" "}
+  {/* HOST ONLY: REOPEN PROJECT */}
+  {currentUserId === project.owner &&
+    project.status === "completed" && (
+      <button
+        className="reopen-project-button"
+        onClick={handleReopenProject}
+      >
+        <RotateCcw size={16} />
+        Mark as In Progress
+      </button>
+    )}
 
-              {project.status ===
-              "completed" ? (
+  {/* DOWNLOAD AFTER COMPLETION */}
+  {project.status === "completed" && (
+    <button
+      className="download-project-button"
+      onClick={handleDownloadProject}
+    >
+      <Download size={16} />
+      Download Project ZIP
+    </button>
+  )}
+</div>
 
-                <span className="status-completed">
-                  🟢 Completed
-                </span>
 
-              ) : (
+            {/* TEAM MEMBERS */}
+            <div className="team-members">
+              <strong>Team Members:</strong>
 
-                <span className="status-in-progress">
-                  🟠 In Progress
-                </span>
-
-              )}
-
-            </div>
-
-            {/* =================================
-                HOST ONLY: MARK COMPLETED
-            ================================= */}
-
-            {currentUserId ===
-              project.owner &&
-              project.status !==
-                "completed" && (
-
-              <button
-                className="complete-project-button"
-                onClick={
-                  handleCompleteProject
-                }
-              >
-                ✓ Mark as Completed
-              </button>
-
-            )}
-
-            {/* =================================
-                HOST ONLY: MARK IN PROGRESS
-            ================================= */}
-
-            {currentUserId ===
-              project.owner &&
-              project.status ===
-                "completed" && (
-
-              <button
-                className="reopen-project-button"
-                onClick={
-                  handleReopenProject
-                }
-              >
-                ↩ Mark as In Progress
-              </button>
-
-            )}
-
-            {/* =================================
-                DOWNLOAD AFTER COMPLETION
-            ================================= */}
-
-            {project.status ===
-              "completed" && (
-
-              <button
-                className="download-project-button"
-                onClick={
-                  handleDownloadProject
-                }
-              >
-                ⬇ Download Project ZIP
-              </button>
-
-            )}
-
-          </div>
-
-          {/* =================================
-              TEAM MEMBERS
-          ================================= */}
-
-          <div className="team-members">
-
-            <strong>
-              Team Members:
-            </strong>
-
-            {teamMembers.length > 0 ? (
-
-              <div className="team-member-list">
-
-                {teamMembers.map(
-                  (member) => (
-
+              {teamMembers.length > 0 ? (
+                <div className="team-member-list">
+                  {teamMembers.map((member) => (
                     <div
                       key={member._id}
                       className="team-member"
                     >
+                      <span className="team-member-name">
+  <UserRound size={16} />
+  {member.name}
+  {member._id === project.owner && " (Host)"}
+</span>
 
-                      <span>
-
-                        👤 {member.name}
-
-                        {member._id ===
-                          project.owner &&
-                          " (Host)"}
-
-                      </span>
-
-                      {currentUserId ===
-                        project.owner &&
-                        member._id !==
-                          project.owner && (
-
-                        <button
-                          className="remove-member-button"
-                          onClick={() =>
-                            handleRemoveMember(
-                              member._id
-                            )
-                          }
-                        >
-                          Remove
-                        </button>
-
-                      )}
-
+                      {currentUserId === project.owner &&
+                        member._id !== project.owner && (
+                          <button
+  className="remove-member-button"
+  onClick={() => handleRemoveMember(member._id)}
+>
+  <UserMinus size={15} />
+  Remove
+</button>
+                        )}
                     </div>
-
-                  )
-                )}
-
-              </div>
-
-            ) : (
-
-              <span>
-                No team members
-              </span>
-
-            )}
-
+                  ))}
+                </div>
+              ) : (
+                <span>No team members</span>
+              )}
+            </div>
           </div>
-
         </div>
+
+        {/* TABS */}
+        {/* TABS */}
+<div className="project-tabs">
+  <button
+    className={activeTab === "code" ? "active" : ""}
+    onClick={() => setActiveTab("code")}
+  >
+    <Code2 size={17} />
+    Code
+  </button>
+
+  <button
+    className={activeTab === "tasks" ? "active" : ""}
+    onClick={() => setActiveTab("tasks")}
+  >
+    <ListTodo size={17} />
+    Tasks
+  </button>
+
+  <button
+    className={activeTab === "chat" ? "active" : ""}
+    onClick={() => setActiveTab("chat")}
+  >
+    <MessageCircle size={17} />
+    Chat
+  </button>
+
+  <button
+    className={activeTab === "files" ? "active" : ""}
+    onClick={() => setActiveTab("files")}
+  >
+    <FolderUp size={17} />
+    Uploads
+  </button>
+
+  <button
+    className={activeTab === "activity" ? "active" : ""}
+    onClick={() => setActiveTab("activity")}
+  >
+    <Activity size={17} />
+    Activity
+  </button>
+
+  <button
+    className={activeTab === "roles" ? "active" : ""}
+    onClick={() => setActiveTab("roles")}
+  >
+    <ShieldCheck size={17} />
+    Roles
+  </button>
+</div>
+
+        {/* CODE WORKSPACE */}
+        {activeTab === "code" && (
+          <div className="code-workspace">
+            <FileExplorer
+              projectId={id}
+              token={token}
+              selectedFile={selectedFile}
+              onFileSelect={setSelectedFile}
+            />
+
+            <CodeEditor
+              file={selectedFile}
+              token={token}
+              projectId={id}
+              onFileSaved={handleFileSaved}
+            />
+          </div>
+        )}
+
+        {/* TASKS */}
+        {activeTab === "tasks" && (
+          <div className="project-tab-content">
+            <TaskBoard
+              projectId={id}
+              token={token}
+              teamMembers={teamMembers}
+            />
+          </div>
+        )}
+
+        {/* CHAT */}
+        {activeTab === "chat" && (
+          <div className="project-tab-content">
+            <ProjectChat
+              projectId={id}
+              token={token}
+              teamMembers={teamMembers}
+            />
+          </div>
+        )}
+
+        {/* FILE UPLOADS */}
+        {activeTab === "files" && (
+          <div className="project-tab-content">
+            <FileUploads
+  projectId={id}
+  token={token}
+  onOpenFile={(file) => {
+    setSelectedFile(file);
+    setActiveTab("code");
+  }}
+/>
+          </div>
+        )}
+
+        {/* ACTIVITY */}
+        {activeTab === "activity" && (
+          <div className="project-tab-content">
+            <ActivityLog
+              projectId={id}
+              token={token}
+              key={activeTab}
+            />
+          </div>
+        )}
+
+        {/* ROLES */}
+        {activeTab === "roles" && (
+          <div className="project-tab-content">
+            <RolePermissions
+              projectId={id}
+              token={token}
+              currentUserId={currentUserId}
+            />
+          </div>
+        )}
 
       </div>
-
-      {/* =================================
-          TABS
-      ================================= */}
-
-      <div className="project-tabs">
-
-        <button
-          className={
-            activeTab === "code"
-              ? "active"
-              : ""
-          }
-          onClick={() =>
-            setActiveTab("code")
-          }
-        >
-          Code
-        </button>
-
-        <button
-          className={
-            activeTab === "tasks"
-              ? "active"
-              : ""
-          }
-          onClick={() =>
-            setActiveTab("tasks")
-          }
-        >
-          Tasks
-        </button>
-
-        <button
-          className={
-            activeTab === "chat"
-              ? "active"
-              : ""
-          }
-          onClick={() =>
-            setActiveTab("chat")
-          }
-        >
-          Chat
-        </button>
-
-        <button
-          className={
-            activeTab === "files"
-              ? "active"
-              : ""
-          }
-          onClick={() =>
-            setActiveTab("files")
-          }
-        >
-          Uploads
-        </button>
-
-        <button
-          className={
-            activeTab === "activity"
-              ? "active"
-              : ""
-          }
-          onClick={() =>
-            setActiveTab("activity")
-          }
-        >
-          Activity
-        </button>
-
-        <button
-          className={
-            activeTab === "roles"
-              ? "active"
-              : ""
-          }
-          onClick={() =>
-            setActiveTab("roles")
-          }
-        >
-          Roles
-        </button>
-
-      </div>
-
-      {/* =================================
-          CODE WORKSPACE
-      ================================= */}
-
-      {activeTab === "code" && (
-
-        <div className="code-workspace">
-
-          <FileExplorer
-            projectId={id}
-            token={token}
-            selectedFile={selectedFile}
-            onFileSelect={
-              setSelectedFile
-            }
-          />
-
-          <CodeEditor
-            file={selectedFile}
-            token={token}
-            onFileSaved={
-              handleFileSaved
-            }
-          />
-
-        </div>
-
-      )}
-
-      {/* =================================
-          TASKS
-      ================================= */}
-
-      {activeTab === "tasks" && (
-
-        <div className="project-tab-content">
-
-          <TaskBoard
-            projectId={id}
-            token={token}
-            teamMembers={teamMembers}
-          />
-
-        </div>
-
-      )}
-
-      {/* =================================
-          CHAT
-      ================================= */}
-
-      {activeTab === "chat" && (
-
-        <div className="project-tab-content">
-
-          <ProjectChat
-            projectId={id}
-            token={token}
-            teamMembers={teamMembers}
-          />
-
-        </div>
-
-      )}
-
-      {/* =================================
-          FILE UPLOADS
-      ================================= */}
-
-      {activeTab === "files" && (
-  <div className="project-tab-content">
-
-    <FileUploads
-      projectId={id}
-      token={token}
-      onOpenFile={setSelectedFile}
-    />
-
-  </div>
-)}
-
-      {/* =================================
-          ACTIVITY
-      ================================= */}
-
-      {activeTab === "activity" && (
-
-        <div className="project-tab-content">
-
-          <ActivityLog />
-
-        </div>
-
-      )}
-
-      {/* =================================
-          ROLES
-      ================================= */}
-
-      {activeTab === "roles" && (
-
-        <div className="project-tab-content">
-
-          <RolePermissions />
-
-        </div>
-
-      )}
-
     </div>
   );
 };

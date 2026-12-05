@@ -7,6 +7,18 @@ const authMiddleware = require("../middleware/authMiddleware");
 const User = require("../models/User");
 const upload = require("../middleware/uploadMiddleware");
 
+const {
+  requireProjectRole,
+} = require("../middleware/projectRoleMiddleware");
+// ----------------- ACTIVITY ROUTES -----------------
+
+router.get(
+  "/:projectId/activities",
+  authMiddleware,
+  projectController.getProjectActivities
+);
+
+
 // ----------------- TASK ROUTES -----------------
 
 router.get(
@@ -14,22 +26,24 @@ router.get(
   authMiddleware,
   projectController.getTasks
 );
-
 router.post(
   "/:projectId/tasks",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.createTask
 );
 
 router.put(
   "/tasks/:taskId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.updateTask
 );
 
 router.delete(
   "/tasks/:taskId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.deleteTask
 );
 
@@ -44,18 +58,21 @@ router.get(
 router.post(
   "/:projectId/chat",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.sendChatMessage
 );
 
 router.put(
   "/chat/:messageId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.editChatMessage
 );
 
 router.delete(
   "/chat/:messageId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.deleteChatMessage
 );
 
@@ -79,6 +96,12 @@ router.delete(
   projectController.deleteProject
 );
 
+router.get(
+  "/:projectId/users/search",
+  authMiddleware,
+  projectController.searchUsersByUsername
+);
+
 router.post(
   "/:projectId/add-member",
   authMiddleware,
@@ -91,6 +114,18 @@ router.delete(
   projectController.removeMember
 );
 
+router.get(
+  "/:projectId/roles",
+  authMiddleware,
+  projectController.getProjectRoles
+);
+
+router.put(
+  "/:projectId/members/:memberId/role",
+  authMiddleware,
+  projectController.updateMemberRole
+);
+
 router.post(
   "/:projectId/regenerate-code",
   authMiddleware,
@@ -99,11 +134,6 @@ router.post(
 
 // ----------------- FILE ROUTES -----------------
 
-router.post(
-  "/:projectId/files",
-  authMiddleware,
-  projectController.addFile
-);
 
 router.get(
   "/:projectId/files",
@@ -111,22 +141,31 @@ router.get(
   projectController.getFiles
 );
 
+router.post(
+  "/:projectId/files",
+  authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
+  projectController.addFile
+);
+
 router.put(
   "/files/:fileId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.updateFile
 );
 
 router.delete(
   "/files/:fileId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.deleteFile
 );
-
 
 router.post(
   "/:projectId/upload",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   upload.array("files", 20),
   projectController.uploadFiles
 );
@@ -157,6 +196,7 @@ router.get(
 router.post(
   "/files/:fileId/restore/:versionId",
   authMiddleware,
+  requireProjectRole("Owner", "Admin", "Editor"),
   projectController.restoreFileVersion
 );
 // ----------------- USER ROUTES -----------------

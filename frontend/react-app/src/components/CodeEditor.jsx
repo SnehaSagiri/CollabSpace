@@ -1,74 +1,100 @@
-import React, { useEffect, useRef, useState } from "react";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./CodeEditor.css";
 import Editor from "@monaco-editor/react";
 
 const API_URL = "http://localhost:5000/api/projects";
+const AI_API_URL = "http://localhost:5000/api/ai/ask";
+const PROJECT_AI_API_URL = "http://localhost:5000/api/ai/project";
+const REVIEW_AI_API_URL = "http://localhost:5000/api/ai/review";
+const IMPACT_AI_URL = "http://localhost:5000/api/ai/impact";
 
-/*
-  Colors used for project members.
-
-  The color is assigned based on the order in which a member
-  first appears in the project's version history.
-
-  This means:
-  Sneha -> purple
-  Pavani -> blue
-  next member -> green
-  next -> orange
-  etc.
-*/
 const MEMBER_COLORS = [
-  {
-    name: "Purple",
-    className: "member-purple",
-  },
-  {
-    name: "Blue",
-    className: "member-blue",
-  },
-  {
-    name: "Green",
-    className: "member-green",
-  },
-  {
-    name: "Orange",
-    className: "member-orange",
-  },
-  {
-    name: "Red",
-    className: "member-red",
-  },
-  {
-    name: "Pink",
-    className: "member-pink",
-  },
-  {
-    name: "Cyan",
-    className: "member-cyan",
-  },
-  {
-    name: "Yellow",
-    className: "member-yellow",
-  },
-  {
-    name: "Indigo",
-    className: "member-indigo",
-  },
-  {
-    name: "Teal",
-    className: "member-teal",
-  },
-  {
-    name: "Coral",
-    className: "member-coral",
-  },
-  {
-    name: "Violet",
-    className: "member-violet",
-  },
+  { name: "Purple", className: "member-purple" },
+  { name: "Blue", className: "member-blue" },
+  { name: "Green", className: "member-green" },
+  { name: "Orange", className: "member-orange" },
+  { name: "Red", className: "member-red" },
+  { name: "Pink", className: "member-pink" },
+  { name: "Cyan", className: "member-cyan" },
+  { name: "Yellow", className: "member-yellow" },
+  { name: "Indigo", className: "member-indigo" },
+  { name: "Teal", className: "member-teal" },
+  { name: "Coral", className: "member-coral" },
+  { name: "Violet", className: "member-violet" },
 ];
 
-const CodeEditor = ({ file, token, onFileSaved }) => {
+const AI_ACTIONS = [
+  { id: "explain", label: "Explain", icon: "📖" },
+  { id: "debug", label: "Debug", icon: "🐞" },
+  { id: "generate", label: "Generate", icon: "✨" },
+  { id: "refactor", label: "Refactor", icon: "🔧" },
+  { id: "project", label: "Ask Project", icon: "🧠" },
+  { id: "review", label: "Code Review", icon: "[CR]" },
+  { id: "impact", label: "Impact Analyzer", icon: "🔍" },
+];
+
+const AI_ACTION_DESCRIPTIONS = {
+  explain: {
+    title: "Explain Code",
+    description:
+      "Understand what your code does, how it works, and how its different parts are connected.",
+  },
+  debug: {
+    title: "Debug Code",
+    description:
+      "Find bugs, identify errors, understand their causes, and get suggestions to fix them.",
+  },
+  generate: {
+    title: "Generate Code",
+    description:
+      "Generate new code based on your requirements, with the option to provide existing code as context.",
+  },
+  refactor: {
+    title: "Refactor Code",
+    description:
+      "Improve code readability, structure, and maintainability without changing its intended behavior.",
+  },
+  project: {
+    title: "Ask Project",
+    description:
+      "Ask questions about your entire project, including its files, functionality, dependencies, and implementation.",
+  },
+  review: {
+    title: "Code Review",
+    description:
+      "Review your code for potential bugs, security issues, code quality problems, and best practices.",
+  },
+  impact: {
+    title: "Impact Analyzer",
+    description:
+      "Discover which files, functions, and components could be affected by changes. Get risk assessments and testing recommendations.",
+  },
+};
+
+
+// Kept outside the component so it does not create
+// React hook dependency warnings.
+const getRulerColor = (colorName) => {
+  const colors = {
+    Purple: "#a855f7",
+    Blue: "#3b82f6",
+    Green: "#22c55e",
+    Orange: "#f97316",
+    Red: "#ef4444",
+    Pink: "#ec4899",
+    Cyan: "#06b6d4",
+    Yellow: "#eab308",
+    Indigo: "#6366f1",
+    Teal: "#14b8a6",
+    Coral: "#fb7185",
+    Violet: "#8b5cf6",
+  };
+
+  return colors[colorName] || "#a855f7";
+};
+
+const CodeEditor = ({ file, token, projectId, onFileSaved }) => {
   const [content, setContent] = useState("");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -80,6 +106,15 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
   const [loadingVersion, setLoadingVersion] = useState(false);
 
   const [memberColors, setMemberColors] = useState({});
+
+  // AI assistant state
+  const [showAI, setShowAI] = useState(false);
+  const [aiAction, setAiAction] = useState("explain");
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [aiResponse, setAiResponse] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const pendingChanges = useRef([]);
 
@@ -101,26 +136,15 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
       setMessage("");
       pendingChanges.current = [];
       setSelectedVersion(null);
+
+      setAiResponse("");
+      setAiError("");
+      setAiPrompt("");
     }
   }, [file]);
 
   /*
     Assign stable colors to members.
-
-    We process versions from OLDEST -> NEWEST.
-
-    Example:
-
-    Sneha appears first
-      -> Purple
-
-    Pavani appears second
-      -> Blue
-
-    If a new member joins later:
-      -> Green
-
-    Existing members keep their original colors.
   */
   useEffect(() => {
     if (!history || history.length === 0) {
@@ -175,9 +199,6 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
 
   /*
     Get member's assigned color.
-
-    If the member doesn't exist in the history map yet,
-    return the first color as a fallback.
   */
   const getMemberColor = (user) => {
     const userId = getUserId(user);
@@ -272,17 +293,12 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
 
       setMessage("Saved");
 
-      // Clear changes after successful save.
       pendingChanges.current = [];
 
       if (onFileSaved) {
         onFileSaved(data);
       }
 
-      /*
-        Refresh history after saving so the new version
-        immediately appears in Version History.
-      */
       await loadHistory();
 
       setTimeout(() => {
@@ -298,13 +314,6 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
 
   /*
     Record Monaco changes.
-
-    Monaco gives us:
-      startLineNumber
-      startColumn
-      endLineNumber
-      endColumn
-      text
   */
   const handleEditorChange = (value, event) => {
     setContent(value || "");
@@ -352,12 +361,6 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
         );
       }
 
-      /*
-        Backend normally returns an array.
-
-        This also supports:
-        { versions: [...] }
-      */
       const versions = Array.isArray(data)
         ? data
         : data.versions || [];
@@ -372,15 +375,13 @@ const CodeEditor = ({ file, token, onFileSaved }) => {
   /*
     Open / close Version History.
   */
-const toggleHistory = async () => {
-  // Open/close the panel immediately.
-  setShowHistory((previous) => !previous);
+  const toggleHistory = async () => {
+    setShowHistory((previous) => !previous);
 
-  // When opening, load the latest history.
-  if (!showHistory) {
-    await loadHistory();
-  }
-};
+    if (!showHistory) {
+      await loadHistory();
+    }
+  };
 
   /*
     View a specific old version.
@@ -419,16 +420,14 @@ const toggleHistory = async () => {
     Apply colored line decorations to the read-only
     version preview.
   */
-  const highlightVersionLines = () => {
+  const highlightVersionLines = useCallback(() => {
     const editor = versionEditorRef.current;
 
     if (!editor || !selectedVersion) {
       return;
     }
 
-    /*
-      Remove old decorations first.
-    */
+    // Remove previous decorations.
     versionDecorationsRef.current =
       editor.deltaDecorations(
         versionDecorationsRef.current,
@@ -441,13 +440,18 @@ const toggleHistory = async () => {
       return;
     }
 
-    const memberColor = getMemberColor(
-      selectedVersion.editedBy
-    );
+    const user = selectedVersion.editedBy;
 
-    /*
-      Create a decoration for every changed line range.
-    */
+    const userId =
+      user?._id ||
+      user?.id ||
+      user?.email ||
+      user?.name;
+
+    const memberColor =
+      (userId && memberColors[userId]) ||
+      MEMBER_COLORS[0];
+
     const decorations = changes
       .filter(
         (change) =>
@@ -456,64 +460,25 @@ const toggleHistory = async () => {
       )
       .map((change) => ({
         range: {
-          startLineNumber: Math.max(
-            1,
-            change.startLine
-          ),
+          startLineNumber: Math.max(1, change.startLine),
           startColumn: 1,
-          endLineNumber: Math.max(
-            1,
-            change.endLine
-          ),
+          endLineNumber: Math.max(1, change.endLine),
           endColumn: 1,
         },
-
         options: {
           isWholeLine: true,
-
-          className:
-            `version-line-highlight ${memberColor.className}`,
-
-          linesDecorationsClassName:
-            `version-line-gutter ${memberColor.className}`,
-
+          className: `version-line-highlight ${memberColor.className}`,
+          linesDecorationsClassName: `version-line-gutter ${memberColor.className}`,
           overviewRuler: {
-            color: getRulerColor(
-              memberColor.name
-            ),
+            color: getRulerColor(memberColor.name),
             position: 1,
           },
         },
       }));
 
     versionDecorationsRef.current =
-      editor.deltaDecorations(
-        [],
-        decorations
-      );
-  };
-
-  /*
-    Monaco needs actual colors for the overview ruler.
-  */
-  const getRulerColor = (colorName) => {
-    const colors = {
-      Purple: "#a855f7",
-      Blue: "#3b82f6",
-      Green: "#22c55e",
-      Orange: "#f97316",
-      Red: "#ef4444",
-      Pink: "#ec4899",
-      Cyan: "#06b6d4",
-      Yellow: "#eab308",
-      Indigo: "#6366f1",
-      Teal: "#14b8a6",
-      Coral: "#fb7185",
-      Violet: "#8b5cf6",
-    };
-
-    return colors[colorName] || "#a855f7";
-  };
+      editor.deltaDecorations([], decorations);
+  }, [selectedVersion, memberColors]);
 
   /*
     Whenever selectedVersion changes, highlight its
@@ -524,16 +489,12 @@ const toggleHistory = async () => {
       return;
     }
 
-    /*
-      Small delay gives Monaco time to mount when the
-      View panel opens for the first time.
-    */
     const timer = setTimeout(() => {
       highlightVersionLines();
     }, 50);
 
     return () => clearTimeout(timer);
-  }, [selectedVersion, memberColors]);
+  }, [selectedVersion, highlightVersionLines]);
 
   /*
     Restore an old version.
@@ -568,30 +529,18 @@ const toggleHistory = async () => {
         );
       }
 
-      /*
-        Update the editor with restored content.
-      */
       setContent(data.file.content || "");
 
       pendingChanges.current = [];
 
       setMessage("Version restored");
 
-      /*
-        Refresh parent component.
-      */
       if (onFileSaved) {
         onFileSaved(data.file);
       }
 
-      /*
-        Refresh history so the restore action appears.
-      */
       await loadHistory();
 
-      /*
-        Close the old version preview.
-      */
       setSelectedVersion(null);
 
       setTimeout(() => {
@@ -606,6 +555,318 @@ const toggleHistory = async () => {
       setMessage(`Error: ${err.message}`);
     } finally {
       setLoadingVersion(false);
+    }
+  };
+
+  /*
+    Get selected code from Monaco.
+
+    If the user has not selected any code,
+    use the complete editor content.
+  */
+  const getCodeForAI = () => {
+    const editor = editorRef.current;
+
+    if (editor) {
+      const selection = editor.getSelection();
+
+      if (selection && !selection.isEmpty()) {
+        const selectedCode =
+          editor.getModel()?.getValueInRange(selection);
+
+        if (selectedCode && selectedCode.trim()) {
+          return selectedCode;
+        }
+      }
+    }
+
+    return content;
+  };
+
+  const copyAIResponse = async () => {
+  try {
+    await navigator.clipboard.writeText(aiResponse);
+    setCopied(true);
+
+    setTimeout(() => {
+      setCopied(false);
+    }, 2000);
+  } catch (error) {
+    console.error("Copy failed:", error);
+    setAiError("Unable to copy. Please try again.");
+  }
+};
+
+  /*
+    Send a request to the Gemini backend.
+  */
+  const runAI = async (action) => {
+    if (aiLoading) return;
+
+    const instruction = aiPrompt.trim();
+
+    // Project-aware AI
+    if (action === "project") {
+      if (!projectId) {
+        setAiError(
+          "Project ID is missing. Please reopen the project."
+        );
+        setAiResponse("");
+        return;
+      }
+
+      if (!instruction) {
+        setAiError("Enter a question about your project.");
+        setAiResponse("");
+        return;
+      }
+
+      try {
+        setAiLoading(true);
+        setAiError("");
+        setAiResponse("");
+        setAiAction(action);
+
+        const response = await fetch(PROJECT_AI_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            projectId,
+            prompt: instruction,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Unable to analyze the project."
+          );
+        }
+
+        setAiResponse(
+          data.response || "The AI returned an empty response."
+        );
+      } catch (err) {
+        console.error("Project AI error:", err);
+        setAiError(err.message || "Something went wrong.");
+      } finally {
+        setAiLoading(false);
+      }
+
+      return;
+    }
+
+
+    // Project-aware AI Impact Analyzer
+    if (action === "impact") {
+      if (!projectId || !file?._id) {
+        setAiError(
+          "Project or file information is missing. Please reopen the file."
+        );
+        setAiResponse("");
+        return;
+      }
+
+      if (!content.trim()) {
+        setAiError("There is no file content to analyze.");
+        setAiResponse("");
+        return;
+      }
+
+      if (content.length > 12000) {
+        setAiError(
+          "The file exceeds the 12,000-character analysis limit."
+        );
+        setAiResponse("");
+        return;
+      }
+
+      try {
+        setAiLoading(true);
+        setAiError("");
+        setAiResponse("");
+        setAiAction(action);
+
+        const response = await fetch(IMPACT_AI_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            projectId,
+            fileId: file._id,
+            code: content,
+            instructions: instruction,
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Unable to analyze file impact."
+          );
+        }
+
+        setAiResponse(
+          data.response || "The AI returned an empty analysis."
+        );
+      } catch (err) {
+        console.error("AI Impact Analyzer error:", err);
+        setAiError(
+          err.message || "Something went wrong during impact analysis."
+        );
+      } finally {
+        setAiLoading(false);
+      }
+
+      return;
+    }
+
+
+    // Existing four AI actions
+    const code = getCodeForAI();
+
+    if (action === "generate" && !instruction) {
+      setAiError(
+        "Enter a description of the code you want to generate."
+      );
+      setAiResponse("");
+      return;
+    }
+
+    if (action !== "generate" && !code.trim()) {
+      setAiError(
+        "There is no code to analyze. Add some code first."
+      );
+      setAiResponse("");
+      return;
+    }
+
+    let prompt = "";
+
+    if (action === "generate") {
+      prompt = `
+File name: ${file.path}
+
+User request:
+${instruction}
+
+${code.trim()
+  ? `Existing file content for context:\n${code}`
+  : "There is no existing code context."}
+`;
+    } else {
+      prompt = `
+File name: ${file.path}
+
+${instruction
+  ? `Additional user instructions:\n${instruction}\n`
+  : ""}
+
+Code to analyze:
+\`\`\`${file.language || ""}
+${code}
+\`\`\`
+`;
+    }
+
+    if (prompt.length > 12000) {
+      setAiError(
+        "The selected code and instructions exceed the 12,000-character limit. Select a smaller section of code and try again."
+      );
+      setAiResponse("");
+      return;
+    }
+
+    try {
+      setAiLoading(true);
+      setAiError("");
+      setAiResponse("");
+      setAiAction(action);
+
+      if (action === "review") {
+        const reviewCode = getCodeForAI();
+
+        if (!reviewCode || !reviewCode.trim()) {
+          setAiError("Select some code or open a file before starting the review.");
+          setAiResponse("");
+          return;
+        }
+
+        try {
+          setAiLoading(true);
+          setAiError("");
+          setAiResponse("");
+          setAiAction(action);
+
+          const response = await fetch(REVIEW_AI_API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              code: reviewCode,
+              filePath: file.path || file.fileName || "Open file",
+              language: file.language || "unknown",
+              instructions: instruction,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              data.message || "Unable to review the code."
+            );
+          }
+
+          setAiResponse(
+            data.response || "The AI returned an empty review."
+          );
+        } catch (err) {
+          console.error("AI code review error:", err);
+          setAiError(err.message || "Something went wrong during code review.");
+        } finally {
+          setAiLoading(false);
+        }
+
+        return;
+      }
+      const response = await fetch(AI_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          action,
+          prompt,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Unable to get an AI response."
+        );
+      }
+
+      setAiResponse(
+        data.response || "The AI returned an empty response."
+      );
+    } catch (err) {
+      console.error("AI assistant error:", err);
+      setAiError(err.message || "Something went wrong.");
+    } finally {
+      setAiLoading(false);
     }
   };
 
@@ -655,6 +916,14 @@ const toggleHistory = async () => {
 
           <button
             type="button"
+            className={`ai-toggle-button ${showAI ? "active" : ""}`}
+            onClick={() => setShowAI((previous) => !previous)}
+          >
+            ✨ AI Assistant
+          </button>
+
+          <button
+            type="button"
             className="history-button"
             onClick={toggleHistory}
           >
@@ -678,13 +947,7 @@ const toggleHistory = async () => {
 
         {/* ---------------- NORMAL EDITOR ---------------- */}
 
-        <div
-          className={
-            showHistory
-              ? "editor-container editor-container-with-history"
-              : "editor-container"
-          }
-        >
+        <div className="editor-container">
           <Editor
             height="100%"
             language={file.language || "plaintext"}
@@ -713,6 +976,150 @@ const toggleHistory = async () => {
             }}
           />
         </div>
+
+        {/* ---------------- AI ASSISTANT PANEL ---------------- */}
+
+        {showAI && (
+          <div className="ai-panel">
+
+            <div className="ai-panel-header">
+              <div>
+                <h3>✨ CollabSpace AI</h3>
+                <span>AI coding assistant</span>
+              </div>
+
+              <button
+                type="button"
+                className="ai-close-button"
+                onClick={() => setShowAI(false)}
+                aria-label="Close AI assistant"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="ai-panel-content">
+
+              <p className="ai-intro">
+                Choose an action to work with your code.
+                Select specific lines in the editor to analyze
+                only that section.
+              </p>
+
+              <div className="ai-action-grid">
+                {AI_ACTIONS.map((action) => (
+                  <button
+                    key={action.id}
+                    type="button"
+                    className={
+                      aiAction === action.id
+                        ? "ai-action-button selected"
+                        : "ai-action-button"
+                    }
+                    onClick={() => {
+                      setAiAction(action.id);
+                      setAiError("");
+                    }}
+                    disabled={aiLoading}
+                  >
+                    <span>{action.icon}</span>
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="ai-action-description" aria-live="polite">
+  <strong>
+    {AI_ACTION_DESCRIPTIONS[aiAction]?.title}
+  </strong>
+
+  <p>
+    {AI_ACTION_DESCRIPTIONS[aiAction]?.description}
+  </p>
+</div>
+
+              <label
+                className="ai-prompt-label"
+                htmlFor="ai-prompt"
+              >
+                {aiAction === "project"
+                  ? "Ask a question about your entire project"
+                  : aiAction === "generate"
+                  ? "Describe what you want to generate"
+                  : "Additional instructions (optional)"}
+              </label>
+
+              <textarea
+                id="ai-prompt"
+                className="ai-prompt-input"
+                value={aiPrompt}
+                onChange={(event) =>
+                  setAiPrompt(event.target.value)
+                }
+                placeholder={
+  aiAction === "project"
+    ? "Ask a question about your project..."
+    : aiAction === "generate"
+    ? "Describe what code you want to generate..."
+    : aiAction === "impact"
+    ? "Example: What could break if I change this file's exported functions?"
+    : "Additional instructions (optional)"
+}
+                rows={4}
+                disabled={aiLoading}
+              />
+
+              <button
+                type="button"
+                className="ai-run-button"
+                onClick={() => runAI(aiAction)}
+                disabled={aiLoading}
+              >
+                {aiLoading
+                  ? "Thinking..."
+                  : `Run ${
+                      AI_ACTIONS.find(
+                        (item) => item.id === aiAction
+                      )?.label || "AI"
+                    }`}
+              </button>
+
+              {aiLoading && (
+                <div className="ai-loading">
+                  <span className="ai-loading-dot" />
+                  Gemini is processing your request...
+                </div>
+              )}
+
+              {aiError && (
+                <div className="ai-error">
+                  {aiError}
+                </div>
+              )}
+
+              {aiResponse && (
+                <div className="ai-response-section">
+                  <div className="ai-response-header">
+                    <strong>AI Response</strong>
+
+                    <button
+  type="button"
+  className={`ai-copy-button ${copied ? "copied" : ""}`}
+  onClick={copyAIResponse}
+>
+  {copied ? "✓ Copied!" : "Copy"}
+</button>
+                  </div>
+
+                  <pre className="ai-response">
+                    {aiResponse}
+                  </pre>
+                </div>
+              )}
+
+            </div>
+          </div>
+        )}
 
         {/* ---------------- HISTORY PANEL ---------------- */}
 
@@ -762,22 +1169,16 @@ const toggleHistory = async () => {
               ) : (
                 history.map((version) => {
                   const color =
-                    getMemberColor(
-                      version.editedBy
-                    );
+                    getMemberColor(version.editedBy);
 
                   const editorName =
-                    getEditorName(
-                      version.editedBy
-                    );
+                    getEditorName(version.editedBy);
 
                   return (
                     <div
                       key={version._id}
                       className="history-item"
                     >
-
-                      {/* Member color indicator */}
 
                       <div
                         className={`history-color-dot ${color.className}`}
@@ -796,9 +1197,7 @@ const toggleHistory = async () => {
                         </div>
 
                         <div className="history-lines">
-                          {getLineDescription(
-                            version.changes
-                          )}
+                          {getLineDescription(version.changes)}
                         </div>
 
                         <div className="history-action">
@@ -814,9 +1213,7 @@ const toggleHistory = async () => {
                           <button
                             type="button"
                             onClick={() =>
-                              viewVersion(
-                                version._id
-                              )
+                              viewVersion(version._id)
                             }
                           >
                             View
@@ -826,9 +1223,7 @@ const toggleHistory = async () => {
                             type="button"
                             className="restore-button"
                             onClick={() =>
-                              restoreVersion(
-                                version._id
-                              )
+                              restoreVersion(version._id)
                             }
                             disabled={loadingVersion}
                           >
@@ -853,10 +1248,8 @@ const toggleHistory = async () => {
                 <div className="version-preview-header">
 
                   <div>
-                    <strong>
-                      {getEditorName(
-                        selectedVersion.editedBy
-                      )}
+                      <strong>
+                      {getEditorName(selectedVersion.editedBy)}
                     </strong>
 
                     <span>
@@ -886,10 +1279,8 @@ const toggleHistory = async () => {
                       ).className
                     }`}
                   >
-                    ●{" "}
-                    {getEditorName(
-                      selectedVersion.editedBy
-                    )}
+                    {"• "}
+                    {getEditorName(selectedVersion.editedBy)}
                   </span>
 
                   <span>
@@ -906,23 +1297,12 @@ const toggleHistory = async () => {
 
                   <Editor
                     height="100%"
-                    language={
-                      file.language ||
-                      "plaintext"
-                    }
-                    value={
-                      selectedVersion.content ||
-                      ""
-                    }
+                    language={file.language || "plaintext"}
+                    value={selectedVersion.content || ""}
                     theme="vs-dark"
                     onMount={(editor) => {
-                      versionEditorRef.current =
-                        editor;
+                      versionEditorRef.current = editor;
 
-                      /*
-                        Highlight lines immediately
-                        after Monaco mounts.
-                      */
                       setTimeout(() => {
                         highlightVersionLines();
                       }, 50);
@@ -952,8 +1332,7 @@ const toggleHistory = async () => {
 
                       scrollBeyondLastLine: false,
 
-                      renderLineHighlight:
-                        "none",
+                      renderLineHighlight: "none",
                     }}
                   />
 

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
 
@@ -12,8 +13,12 @@ const Dashboard = () => {
   const token = localStorage.getItem("token");
   const userId = localStorage.getItem("userId");
 
-  const fetchProjects = async () => {
-    if (!token) return;
+  // FETCH PROJECTS
+  const fetchProjects = useCallback(async () => {
+    if (!token) {
+      setLoading(false);
+      return;
+    }
 
     try {
       setLoading(true);
@@ -28,7 +33,6 @@ const Dashboard = () => {
 
       if (!res.ok) {
         console.error("Failed to fetch projects:", data);
-        setLoading(false);
         return;
       }
 
@@ -74,6 +78,8 @@ const Dashboard = () => {
 
           setUsersMap(map);
         }
+      } else {
+        setUsersMap({});
       }
 
       setProjects(data);
@@ -82,16 +88,14 @@ const Dashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [token]);
 
+  // FETCH PROJECTS ON PAGE LOAD
   useEffect(() => {
     fetchProjects();
-  }, []);
+  }, [fetchProjects]);
 
-  // -----------------------------
   // PROJECT STATISTICS
-  // -----------------------------
-
   const totalProjects = projects.length;
 
   const ownedProjects = projects.filter(
@@ -118,10 +122,7 @@ const Dashboard = () => {
 
   const totalTeamMembers = uniqueMembers.size;
 
-  // -----------------------------
   // LOGOUT
-  // -----------------------------
-
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("userId");
@@ -129,10 +130,7 @@ const Dashboard = () => {
     navigate("/");
   };
 
-  // -----------------------------
   // LOADING
-  // -----------------------------
-
   if (loading) {
     return (
       <div className="dashboard-loading">
@@ -141,10 +139,7 @@ const Dashboard = () => {
     );
   }
 
-  // -----------------------------
   // DASHBOARD
-  // -----------------------------
-
   return (
     <div className="dashboard-page">
 
@@ -169,13 +164,22 @@ const Dashboard = () => {
 
         <div className="logo-section">
           <img
-            src="/images/CollabSpace logoo.png"
+            src="/images/collabspace-logo.png"
             alt="CollabSpace Logo"
           />
         </div>
 
         <div className="nav-links">
-          <a href="/dashboard">Dashboard</a>
+
+          <a
+            href="/dashboard"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/dashboard");
+            }}
+          >
+            Dashboard
+          </a>
 
           <a
             href="/projects"
@@ -187,15 +191,36 @@ const Dashboard = () => {
             Projects
           </a>
 
-          <a href="#">About</a>
+          <a
+            href="/about"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/about");
+            }}
+          >
+            About
+          </a>
 
-          <a href="#">Contact</a>
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/contact");
+            }}
+          >
+            Contact
+          </a>
+
         </div>
 
         <div className="user-section">
-          <span>
-            Welcome
-          </span>
+
+          <button
+            className="profile-btn"
+            onClick={() => navigate("/profile")}
+          >
+            👤 Profile
+          </button>
 
           <button
             className="logout-btn"
@@ -203,6 +228,7 @@ const Dashboard = () => {
           >
             Logout
           </button>
+
         </div>
 
       </nav>
@@ -219,7 +245,6 @@ const Dashboard = () => {
             onClick={() => navigate("/projects")}
           >
             <ion-icon name="add-circle-outline"></ion-icon>
-
             Create Project
           </button>
 

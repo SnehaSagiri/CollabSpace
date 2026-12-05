@@ -324,3 +324,20 @@
     justify-content: center;
   }
 }
+
+.profile-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ff7900;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: #ff7900;
+  color: #ffffff;
+}

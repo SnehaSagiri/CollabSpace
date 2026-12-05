@@ -8,6 +8,10 @@ import Settings from "./pages/Settings";
 import Login from "./pages/Login";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 import Signup from "./pages/Signup";
+import Profile from "./pages/Profile";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+
 
 function App() {
   const [userToken, setUserToken] = useState(localStorage.getItem("token") || null);
@@ -33,6 +37,10 @@ function App() {
     />
   }
 />
+<Route
+  path="/about"
+  element={userToken ? <About /> : <Navigate to="/" />}
+/>
 
         <Route
   path="/signup"
@@ -42,6 +50,12 @@ function App() {
       setUserId={setUserId}
     />
   }
+/>
+
+
+<Route
+  path="/contact"
+  element={userToken ? <Contact /> : <Navigate to="/" />}
 />
 
         <Route
@@ -73,6 +87,11 @@ function App() {
         />
 
         <Route path="*" element={<Navigate to="/" />} />
+
+        <Route
+  path="/profile"
+  element={userToken ? <Profile /> : <Navigate to="/" />}
+/>
       </Routes>
     </Router>
   );
